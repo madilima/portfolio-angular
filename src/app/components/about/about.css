@@ -1,0 +1,191 @@
+.sobre {
+  position: relative;
+  padding: 48px 0 72px;
+}
+
+.sobre-imagem {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  width: 472px;
+  height: 448px;
+  background-image: url('/assets/imagens/sobre-fundo.png');
+  background-size: cover;
+  animation: surgir 0.8s ease-out;
+}
+
+.sobre-imagem img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64%;
+  height: auto;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.sobre-texto {
+  max-width: 624px;
+  margin-left: 488px;
+  animation: surgir 0.8s ease-out 0.2s backwards;
+}
+
+.saudacao {
+  font-size: 32px;
+  line-height: 48px;
+}
+
+.aceno {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: acenar 1s infinite alternate;
+}
+
+.nome {
+  width: fit-content;
+  margin-top: 24px;
+  font-size: 48px;
+  line-height: 72px;
+  background: linear-gradient(90deg, var(--cor-preto), var(--cor-secundaria-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.descricao {
+  margin-top: 8px;
+  color: var(--cor-cinza-escuro);
+}
+
+.nome + .descricao {
+  margin-top: 16px;
+}
+
+.descricao strong {
+  font-weight: 600;
+  color: var(--cor-preto);
+}
+
+.botoes {
+  display: flex;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.botao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 304px;
+  height: 48px;
+  border: 1px solid var(--cor-secundaria);
+  border-radius: 4px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.botao:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.botao img {
+  width: 24px;
+  height: 24px;
+}
+
+.botao-primario {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: var(--degrade);
+  color: var(--cor-branco);
+}
+
+.botao-primario::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cor-primaria-light), var(--cor-secundaria-light));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.botao-primario:hover::before {
+  opacity: 1;
+}
+
+.botao-secundario {
+  border-color: var(--cor-primaria-dark);
+  background-color: var(--cor-branco);
+  color: var(--cor-secundaria);
+}
+
+.botao-secundario:hover {
+  background-color: var(--cor-cinza-claro);
+}
+
+@keyframes acenar {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 767px) {
+  .sobre {
+    padding: 16px 0 64px;
+  }
+
+  .sobre-imagem {
+    position: relative;
+    top: 0;
+    width: 264px;
+    height: 248px;
+    margin: -40px auto -32px;
+  }
+
+  .sobre-texto {
+    position: relative;
+    margin-left: 0;
+  }
+
+  .saudacao {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .nome {
+    font-size: 32px;
+    line-height: 48px;
+  }
+
+  .botoes {
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .botao {
+    width: 100%;
+    max-width: 344px;
+  }
+}

@@ -1,0 +1,21 @@
+.card-tech {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 136px;
+  border-radius: 8px;
+  background-color: var(--cor-branco);
+  font-weight: 500;
+}
+
+.card-tech img {
+  width: 64px;
+  height: 64px;
+}
+
+@media (max-width: 767px) {
+  .card-tech {
+    height: 120px;
+  }
+}

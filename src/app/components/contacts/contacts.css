@@ -1,0 +1,49 @@
+.contato {
+  padding: 56px 0 64px;
+  background-color: var(--cor-cinza-claro);
+}
+
+.contato-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.icone-contato {
+  width: 64px;
+  height: 64px;
+}
+
+.contato h2 {
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 500;
+}
+
+.frase {
+  font-size: 14px;
+  line-height: 20px;
+  font-style: italic;
+}
+
+.lista-contato {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.lista-contato a {
+  display: block;
+}
+
+.lista-contato img {
+  width: 32px;
+  height: 32px;
+  transition: transform 0.2s;
+}
+
+.lista-contato a:hover img {
+  transform: scale(1.15);
+}

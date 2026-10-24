@@ -1,0 +1,57 @@
+.tech-stack {
+  position: relative;
+  padding: 72px 0 80px;
+  background-color: var(--cor-preto);
+  overflow-x: clip;
+}
+
+.fita {
+  position: absolute;
+  top: -200px;
+  right: -32px;
+  width: 896px;
+  aspect-ratio: 895 / 749;
+  background-image: var(--degrade), url('/assets/imagens/tech-stack-fita.png');
+  background-size: cover;
+  background-blend-mode: hue;
+  mask-image: url('/assets/imagens/tech-stack-fita.png');
+  mask-size: cover;
+  filter: brightness(0.75);
+  pointer-events: none;
+}
+
+.tech-stack .container {
+  position: relative;
+}
+
+.lista-tech {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .fita {
+    top: -136px;
+    width: 600px;
+  }
+}
+
+@media (max-width: 767px) {
+  .tech-stack {
+    padding: 48px 0 56px;
+  }
+
+  .fita {
+    top: -96px;
+    right: -16px;
+    width: 304px;
+  }
+
+  .lista-tech {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 32px;
+  }
+}
