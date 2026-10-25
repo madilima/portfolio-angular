@@ -1,176 +1,93 @@
-.cabecalho {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background-color: var(--cor-branco);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+/* Mosaico de cards por cima do dragão. Cada "." nas áreas é um buraco
+   transparente por onde o fundo aparece, além dos espaços entre os cards. */
+.mosaico {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(180px, auto);
+  grid-template-areas:
+    "sobre    sobre    .        foto1"
+    "sobre    sobre    educacao foto1"
+    "foto2    .        educacao contato"
+    "foto2    projetos projetos projetos"
+    ".        projetos projetos projetos";
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px;
 }
 
-.cabecalho-conteudo {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 80px;
+.card {
+  padding: 24px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 24px;
+  background-color: var(--cor-card);
+  transition: border-color 0.2s;
 }
 
-.logo {
-  --cor-contorno: var(--cor-preto);
-  font-size: 36px;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -2.5px;
-  color: var(--cor-branco);
-  text-decoration: none;
-  text-shadow:
-    3px 0 0 var(--cor-contorno),
-    -3px 0 0 var(--cor-contorno),
-    0 3px 0 var(--cor-contorno),
-    0 -3px 0 var(--cor-contorno),
-    2px 2px 0 var(--cor-contorno),
-    -2px -2px 0 var(--cor-contorno),
-    2px -2px 0 var(--cor-contorno),
-    -2px 2px 0 var(--cor-contorno);
+.card:hover {
+  border-color: var(--cor-borda-forte);
 }
 
-.menu-mobile-check,
-.botao-menu {
-  display: none;
+.card-titulo {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
 }
 
-.menu {
-  display: flex;
-  gap: 40px;
+.card-sobre {
+  grid-area: sobre;
 }
 
-.menu a {
-  color: var(--cor-preto);
-  text-decoration: none;
-  transition: color 0.2s;
+.card-educacao {
+  grid-area: educacao;
 }
 
-.menu a:hover {
-  color: var(--cor-secundaria);
-  font-weight: 700;
+.card-projetos {
+  grid-area: projetos;
 }
 
-@keyframes abrir-menu {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.card-contato {
+  grid-area: contato;
 }
 
-@keyframes girar {
-  from {
-    opacity: 0;
-    transform: rotate(-90deg);
-  }
-  to {
-    opacity: 1;
-    transform: rotate(0deg);
-  }
-}
-
-@media (max-width: 767px) {
-  .cabecalho-conteudo {
-    position: relative;
-    justify-content: center;
-    height: 56px;
-  }
-
-  .logo {
-    font-size: 28px;
-  }
-
-  .menu-mobile-check {
-    display: block;
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .botao-menu {
-    display: block;
-    position: absolute;
-    right: 24px;
-    cursor: pointer;
-  }
-
-  .botao-menu img {
-    width: 24px;
-    height: 24px;
-  }
-
-  .menu-mobile-check:focus-visible ~ .botao-menu {
-    outline: 2px solid var(--cor-primaria-light);
-    outline-offset: 4px;
-  }
-
-  .icone-menu-fechar,
-  .menu-mobile-check:checked ~ .botao-menu .icone-menu-abrir {
-    display: none;
-  }
-
-  .menu-mobile-check:checked ~ .botao-menu .icone-menu-fechar {
-    display: block;
-    animation: girar 0.25s ease-out;
-  }
-
-  .menu-mobile-check:checked ~ .logo {
-    --cor-contorno: #000000;
-    position: relative;
-  }
-
-  .menu-mobile-check:checked ~ .logo::after {
-    content: '';
-    position: absolute;
-    inset: -8px;
-    background: var(--degrade);
-    mix-blend-mode: screen;
-    pointer-events: none;
-  }
-
-  .cabecalho nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background-color: var(--cor-branco);
-    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
-  }
-
-  .menu-mobile-check:checked ~ nav {
-    display: block;
-    animation: abrir-menu 0.25s ease-out;
-  }
-
-  .menu {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 16px;
-    padding: 16px 24px 24px;
-  }
-
-  .menu a {
-    color: var(--cor-primaria-light);
-  }
-}
-
-.rodape {
+.card-foto {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 80px;
-  font-size: 14px;
-  color: var(--cor-branco);
-}
-.rodape p {
-  text-align: center;
-  color: var(--cor-preto);
+  border-style: dashed;
 }
 
+.card-foto-1 {
+  grid-area: foto1;
+}
+
+.card-foto-2 {
+  grid-area: foto2;
+}
+
+.card-foto-legenda {
+  font-size: 14px;
+  color: var(--cor-texto-suave);
+}
+
+@media (max-width: 767px) {
+  .mosaico {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(140px, auto);
+    grid-template-areas:
+      "sobre    sobre"
+      "sobre    sobre"
+      "foto1    ."
+      "educacao educacao"
+      ".        foto2"
+      "projetos projetos"
+      "projetos projetos"
+      "contato  contato";
+    gap: 12px;
+    padding: 24px 16px;
+  }
+}

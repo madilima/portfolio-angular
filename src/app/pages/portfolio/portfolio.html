@@ -1,29 +1,27 @@
-<header class="cabecalho">
-  <div class="container cabecalho-conteudo">
-    <input type="checkbox" id="menu-mobile" class="menu-mobile-check" />
-    <a href="#sobre" class="logo">MP.dev</a>
-    <label for="menu-mobile" class="botao-menu" aria-label="Abrir e fechar o menu">
-      <img src="assets/icones/menu.svg" alt="" class="icone-menu-abrir" />
-      <img src="assets/icones/fechar.svg" alt="" class="icone-menu-fechar" />
-    </label>
-    <nav>
-      <ul class="menu">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#tech-stack">Tech Stack</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
-    </nav>
+<app-dragao />
+
+<main class="mosaico">
+  <section id="sobre" class="card card-sobre">
+    <h2 class="card-titulo">Sobre</h2>
+  </section>
+
+  <div class="card card-foto card-foto-1">
+    <span class="card-foto-legenda">Foto</span>
   </div>
-</header>
 
-<main>
-  <app-about />
-  <app-tech-stack />
-  <app-projects />
-  <app-contacts />
+  <section id="educacao" class="card card-educacao">
+    <h2 class="card-titulo">Educação</h2>
+  </section>
+
+  <section id="contato" class="card card-contato">
+    <h2 class="card-titulo">Contato</h2>
+  </section>
+
+  <div class="card card-foto card-foto-2">
+    <span class="card-foto-legenda">Foto</span>
+  </div>
+
+  <section id="projetos" class="card card-projetos">
+    <h2 class="card-titulo">Projetos</h2>
+  </section>
 </main>
-
-<footer class="rodape">
-  <p>&copy; 2026 MP.dev</p>
-</footer>
