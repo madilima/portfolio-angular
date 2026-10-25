@@ -2,13 +2,26 @@
   background-color: #f5f5f5;
 }
 
+.card-titulo {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+}
+
 .card {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   padding: 400px;
-  border-radius: 10px;
-  margin: 20px;
-  background-color: rgba(80, 80, 80, 0.8);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--cor-borda);
+  border-radius: 24px;
+  background-color: var(--cor-card);
+  transition: border-color 0.2s;
+}
+
+.card:hover {
+  border-color: var(--cor-borda-forte);
 }
