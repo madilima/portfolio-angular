@@ -2,40 +2,17 @@
    transparente por onde o fundo aparece, além dos espaços entre os cards. */
 .mosaico {
   position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: minmax(180px, auto);
-  grid-template-areas:
-    "sobre    sobre    .        foto1"
-    "sobre    sobre    educacao foto1"
-    "foto2    .        educacao contato"
-    "foto2    projetos projetos projetos"
-    ".        projetos projetos projetos";
-  gap: 16px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 48px 24px;
-}
-
-.card-foto {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  border-style: dashed;
+  flex-wrap: wrap;
+  gap: 120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 48px 0;
 }
 
-.card-foto-1 {
-  grid-area: foto1;
-}
-
-.card-foto-2 {
-  grid-area: foto2;
-}
-
-.card-foto-legenda {
-  font-size: 14px;
-  color: var(--cor-texto-suave);
+/* Cada card ocupa a linha inteira, de uma borda lateral da tela à outra */
+.mosaico > * {
+  flex-basis: 100%;
 }
 
 @media (max-width: 767px) {
@@ -52,6 +29,6 @@
       "projetos projetos"
       "contato  contato";
     gap: 12px;
-    padding: 24px 16px;
+    padding: 24px 0;
   }
 }
