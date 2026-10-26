@@ -1,10 +1,53 @@
-<section id="sobre" class="card">
+<section id="sobre" class="card" aria-labelledby="sobre-titulo">
     <div class="card-content">
-          <span class="titulo-principal">Maria Pereira</span>
-       <h2>Sou uma desenvolvedora front-end apaixonada por criar experiências digitais envolventes e funcionais. Com habilidades em HTML, CSS, JavaScript e frameworks modernos, busco constantemente aprimorar minhas competências para entregar soluções inovadoras e de alta qualidade. </h2>
+        <p class="rotulo revelar"><b>01</b> About me</p>
+
+        <h1 id="sobre-titulo" class="titulo-principal revelar">Hi, I’m <span class="brilho">Maria Pereira</span>.</h1>
+
+        <p class="intro revelar">I build clean interfaces and turn data into <em>decisions</em>.</p>
+
+        <p class="bio revelar">
+            Front-end developer and data analyst in training. I study <strong>Systems Analysis and Development at Unisinos</strong>
+            and work where front-end development and data analysis meet.
+        </p>
+
+        <ul class="trilhas revelar">
+            <li class="trilha">
+                <header>
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    <h2>Front-end</h2>
+                </header>
+                <p>Responsive, user-focused web interfaces.</p>
+                <ul class="chips" aria-label="Front-end tools"><li>JavaScript</li><li>TypeScript</li><li>CSS</li><li>HTML</li></ul>
+            </li>
+            <li class="trilha">
+                <header>
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16V10M10 16V4M16 16v-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+                    <h2>Data</h2>
+                </header>
+                <p>Analyzing and organizing data to support decisions.</p>
+                <ul class="chips" aria-label="Data tools"><li>SQL</li><li>Power BI</li><li>Excel</li></ul>
+            </li>
+        </ul>
+
+        <div class="estudando revelar">
+            <span>Now learning →</span>
+            <ul class="chips chips-estudando" aria-label="Currently learning"><li>Angular</li><li>Java</li></ul>
+            deepening my full stack skills
+        </div>
+
+        <div class="acoes revelar">
+            <a class="botao botao-principal" href="#projetos">View projects
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <!-- trocar o "#" pelo caminho do PDF do currículo (ex.: assets/curriculo.pdf) e adicionar o atributo download -->
+            <a class="botao botao-secundario" href="#">Download CV</a>
+        </div>
     </div>
 
     <div class="fotos" aria-label="Fotos">
+        <div class="sonar" aria-hidden="true"><span></span><span></span><span></span></div>
+
         <figure class="foto foto-2" tabindex="0">
             <img src="assets/imagens/perfil.jpg" alt="Selfie de Maria Pereira" />
         </figure>

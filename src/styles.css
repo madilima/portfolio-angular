@@ -6,8 +6,12 @@
   --cor-destaque: #78D3C1;
   --cor-texto: #E3FFF7;
   --cor-texto-suave: rgba(227, 255, 247, 0.55);
+  /* superfícies acima do card: cards internos, chips */
+  --cor-elevada: #182A3C;
 
   --fonte: 'Poppins', sans-serif;
+  /* números, legendas e chips */
+  --fonte-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 * {
