@@ -1,5 +1,33 @@
 import { Component } from '@angular/core';
 
+interface Tecnologia {
+  nome: string;
+  icone: string;
+}
+
+interface Projeto {
+  titulo: string;
+  descricao: string;
+  imagem: string;
+  imagemAlt: string;
+  // Parte da foto que aparece no recorte 16:9 (object-position); o padrão é o centro
+  foco?: string;
+  tecnologias: Tecnologia[];
+  repositorio: string;
+  site?: string;
+}
+
+// Ícones das linguagens, reaproveitados entre os projetos
+const tecnologias = {
+  typescript: { nome: 'TypeScript', icone: 'assets/icones/typescript.svg' },
+  javascript: { nome: 'JavaScript', icone: 'assets/icones/javascript.svg' },
+  html: { nome: 'HTML', icone: 'assets/icones/html.svg' },
+  css: { nome: 'CSS', icone: 'assets/icones/css.svg' },
+  react: { nome: 'React', icone: 'assets/icones/react.svg' },
+  tailwind: { nome: 'Tailwind CSS', icone: 'assets/icones/tailwind.svg' },
+  angular: { nome: 'Angular', icone: 'assets/icones/angular.svg' },
+} satisfies Record<string, Tecnologia>;
+
 @Component({
   imports: [],
   selector: 'app-projetos',
@@ -7,5 +35,58 @@ import { Component } from '@angular/core';
   templateUrl: './projetos.html',
 })
 export class Projetos {
-
+  // Para adicionar um projeto, basta incluir mais um item na lista (a foto vai em public/assets/imagens)
+  protected readonly projetos: Projeto[] = [
+    {
+      titulo: 'VS Code Portfolio',
+      descricao: 'My portfolio styled as a VS Code window, with an explorer, tabs and syntax highlighting.',
+      imagem: 'assets/imagens/projeto-vscode-portfolio.jpg',
+      imagemAlt: 'Portfolio styled as VS Code, with the file me.md open in the editor',
+      tecnologias: [tecnologias.typescript, tecnologias.react, tecnologias.tailwind],
+      repositorio: 'https://github.com/madilima/vscode-portfolio',
+      site: 'https://madu.dev/',
+    },
+    {
+      titulo: 'Refund System',
+      descricao: 'Refund requests with receipt upload, login and an admin panel to review them.',
+      imagem: 'assets/imagens/projeto-refund-system.jpg',
+      imagemAlt: 'Refund request form, with name, category, amount and receipt fields',
+      tecnologias: [tecnologias.typescript, tecnologias.react, tecnologias.tailwind],
+      repositorio: 'https://github.com/madilima/refund-system',
+    },
+    {
+      titulo: 'Sorting Hat',
+      descricao: 'The Sorting Hat picks a Hogwarts house for each student on the list, and you can still swap it afterwards.',
+      imagem: 'assets/imagens/projeto-sorting-hat.jpg',
+      imagemAlt: 'Sorting Hat page on a parchment pinboard, with the four Hogwarts house crests',
+      tecnologias: [tecnologias.typescript, tecnologias.angular],
+      repositorio: 'https://github.com/madilima/sorting-hat',
+    },
+    {
+      titulo: 'Favorite Things',
+      descricao: 'A showcase of my favorite movies, animations, series, games and books, each with its own page.',
+      imagem: 'assets/imagens/projeto-favorite-things.jpg',
+      imagemAlt: 'Favorite Things home page, with a menu of categories and cards for movies and animations',
+      foco: 'left center',
+      tecnologias: [tecnologias.javascript, tecnologias.react],
+      repositorio: 'https://github.com/madilima/favorite-things',
+    },
+    {
+      titulo: 'Convert',
+      descricao: 'Converts 14 foreign currencies into Brazilian reais, showing the exchange rate next to the total.',
+      imagem: 'assets/imagens/projeto-convert.jpg',
+      imagemAlt: 'Currency converter turning 1000 Kuwaiti dinars into 17,320.00 reais',
+      foco: '50% 61%',
+      tecnologias: [tecnologias.html, tecnologias.css, tecnologias.javascript],
+      repositorio: 'https://github.com/madilima/convert',
+    },
+    {
+      titulo: 'Angular Portfolio',
+      descricao: 'The site you’re on: my portfolio, built with Angular components and hand-written CSS.',
+      imagem: 'assets/imagens/projeto-portfolio-angular.jpg',
+      imagemAlt: 'About section of this portfolio, with an introduction, skill cards and two photos',
+      tecnologias: [tecnologias.typescript, tecnologias.angular],
+      repositorio: 'https://github.com/madilima/portfolio-angular',
+    },
+  ];
 }

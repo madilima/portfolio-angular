@@ -13,6 +13,8 @@
   background-color: var(--cor-card);
   color: var(--cor-texto);
   transition: border-color 0.2s;
+
+  margin: 60px;
 }
 
 /* Luz suave vindo de cima à esquerda (espelhada em relação ao sobre) */
