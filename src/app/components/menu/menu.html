@@ -1,0 +1,33 @@
+<header class="cabecalho" [class.aberto]="menuAberto()">
+  <a class="marca" href="#sobre" (click)="fecharMenu()">Maria Pereira<span>.</span></a>
+
+  <nav id="menu-links" class="navegacao" aria-label="Navegação principal">
+    <ul>
+      @for (link of links; track link.id; let i = $index) {
+        <li>
+          <a
+            class="navegacao-item"
+            [class.ativo]="secaoAtiva() === link.id"
+            [href]="'#' + link.id"
+            [attr.aria-current]="secaoAtiva() === link.id ? 'location' : null"
+            (click)="fecharMenu()"
+          >
+            <b>{{ (i + 1).toString().padStart(2, '0') }}</b> {{ link.nome }}
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <!-- Só aparece no celular, onde os links viram uma lista que abre e fecha -->
+  <button
+    class="botao-menu"
+    type="button"
+    aria-controls="menu-links"
+    [attr.aria-expanded]="menuAberto()"
+    [attr.aria-label]="menuAberto() ? 'Close menu' : 'Open menu'"
+    (click)="alternarMenu()"
+  >
+    <img [src]="menuAberto() ? 'assets/icones/fechar.svg' : 'assets/icones/menu.svg'" alt="" />
+  </button>
+</header>

@@ -1,23 +1,6 @@
-.cabecalho {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 48px 0;
-}
-
-.navegacao {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 48px 0;
+/* Bloco, para o menu ficar grudado no topo durante toda a rolagem */
+:host {
+  display: block;
 }
 
 /* Mosaico de cards por cima do dragão. Cada "." nas áreas é um buraco
