@@ -12,7 +12,7 @@
   color: var(--cor-texto);
   transition: border-color 0.2s;
 
-  margin: 60px;
+  margin: var(--margem-card);
 }
 
 /* Luz suave vindo de cima à direita, como no sobre */

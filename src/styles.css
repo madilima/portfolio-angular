@@ -12,6 +12,21 @@
   --fonte: 'Poppins', sans-serif;
   /* números, legendas e chips */
   --fonte-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Distância dos cards até a borda da tela; a mesma do conteúdo do menu, para tudo ficar alinhado */
+  --margem-card: 60px;
+}
+
+@media (max-width: 960px) {
+  :root {
+    --margem-card: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --margem-card: 16px;
+  }
 }
 
 * {
