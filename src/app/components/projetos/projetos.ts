@@ -26,6 +26,9 @@ const tecnologias = {
   react: { nome: 'React', icone: 'assets/icones/react.svg' },
   tailwind: { nome: 'Tailwind CSS', icone: 'assets/icones/tailwind.svg' },
   angular: { nome: 'Angular', icone: 'assets/icones/angular.svg' },
+  java: { nome: 'Java', icone: 'assets/icones/java.svg' },
+  spring: { nome: 'Spring Boot', icone: 'assets/icones/spring.svg' },
+  postgresql: { nome: 'PostgreSQL', icone: 'assets/icones/sql.svg' },
 } satisfies Record<string, Tecnologia>;
 
 @Component({
@@ -81,12 +84,14 @@ export class Projetos {
       repositorio: 'https://github.com/madilima/convert',
     },
     {
-      titulo: 'Angular Portfolio',
-      descricao: 'The site you’re on: my portfolio, built with Angular components and hand-written CSS.',
-      imagem: 'assets/imagens/projeto-portfolio-angular.jpg',
-      imagemAlt: 'About section of this portfolio, with an introduction, skill cards and two photos',
-      tecnologias: [tecnologias.typescript, tecnologias.angular],
-      repositorio: 'https://github.com/madilima/portfolio-angular',
+      titulo: 'Konecta',
+      descricao:
+        'A full stack social network: a Spring Boot REST API with JWT login, roles and PostgreSQL, and an Angular app with feed, friends, chat, communities and an admin panel.',
+      imagem: 'assets/imagens/projeto-konecta.jpg',
+      imagemAlt: 'Konecta feed, with the profile card, a new post form, friend requests, messages and a photo post',
+      foco: 'center top',
+      tecnologias: [tecnologias.java, tecnologias.spring, tecnologias.postgresql, tecnologias.angular, tecnologias.typescript],
+      repositorio: 'https://github.com/madilima/konecta',
     },
   ];
 }
