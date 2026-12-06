@@ -16,6 +16,7 @@ export class Menu {
   // Mesma ordem e numeração das seções da página
   protected readonly links: LinkDoMenu[] = [
     { id: 'sobre', nome: 'About' },
+    { id: 'experiencia', nome: 'Experience' },
     { id: 'educacao', nome: 'Education' },
     { id: 'projetos', nome: 'Projects' },
     { id: 'contato', nome: 'Contact' },

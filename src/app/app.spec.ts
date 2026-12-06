@@ -18,7 +18,7 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    for (const id of ['sobre', 'educacao', 'projetos', 'contato']) {
+    for (const id of ['sobre', 'experiencia', 'educacao', 'projetos', 'contato']) {
       expect(compiled.querySelector(`#${id}`)).toBeTruthy();
     }
   });
