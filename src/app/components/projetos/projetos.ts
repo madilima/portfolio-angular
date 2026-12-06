@@ -93,5 +93,15 @@ export class Projetos {
       tecnologias: [tecnologias.java, tecnologias.spring, tecnologias.postgresql, tecnologias.angular, tecnologias.typescript],
       repositorio: 'https://github.com/madilima/konecta',
     },
+    {
+      titulo: 'Lê+',
+      descricao:
+        'A library management system: a Spring Boot REST API with loan, renewal and late fee rules modeled in the domain, a Flyway-versioned PostgreSQL schema and tests, plus an Angular admin dashboard.',
+      imagem: 'assets/imagens/projeto-lemais.jpg',
+      imagemAlt: 'Lê+ dashboard, with indicators for books, open loans, overdue returns and pending fees, and lists of overdue and upcoming returns',
+      foco: 'center top',
+      tecnologias: [tecnologias.java, tecnologias.spring, tecnologias.postgresql, tecnologias.angular, tecnologias.typescript],
+      repositorio: 'https://github.com/madilima/biblioteca-lemais',
+    },
   ];
 }
