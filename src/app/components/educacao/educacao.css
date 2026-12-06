@@ -14,7 +14,7 @@
   color: var(--cor-texto);
   transition: border-color 0.2s;
 
-  margin: 60px;
+  margin: var(--margem-card);
 }
 
 /* Luz suave vindo de cima à esquerda (espelhada em relação ao sobre) */
@@ -253,10 +253,86 @@
   background-color: var(--cor-borda);
 }
 
-/* Cursos técnicos em dois cards, Development e Data, como as trilhas do sobre */
+/* O que estou estudando agora: cards tracejados, como os chips de "estudando" */
+.aprendendo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.tema {
+  padding: 16px 20px;
+  border: 1px dashed var(--cor-borda-forte);
+  border-radius: 16px;
+  transition: border-color 0.25s;
+}
+
+.tema:hover {
+  border-color: var(--cor-destaque);
+}
+
+.tema-titulo {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.tema-onde {
+  margin-top: 4px;
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--cor-destaque);
+}
+
+/* Próximo objetivo: faixa com borda acesa e um alvo à esquerda */
+.meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 20px 24px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 24px;
+  background:
+    radial-gradient(420px 160px at 0% 0%, rgba(120, 211, 193, 0.12), transparent 70%),
+    var(--cor-elevada);
+}
+
+.meta svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  color: var(--cor-destaque);
+  filter: drop-shadow(0 0 8px rgba(120, 211, 193, 0.45));
+}
+
+.meta-rotulo {
+  margin-bottom: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+}
+
+.meta-texto {
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--cor-texto-suave);
+}
+
+.meta-texto strong {
+  font-weight: 500;
+  color: var(--cor-texto);
+}
+
+/* Cursos técnicos em três cards, como as trilhas do sobre */
 .grupos {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   align-items: start;
 }
@@ -397,6 +473,14 @@
   .certificados {
     grid-template-columns: 1fr;
   }
+
+  .aprendendo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grupos {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 767px) {
@@ -429,9 +513,13 @@
     border-radius: 16px;
   }
 
-  /* No celular os cards de Development e Data ficam um embaixo do outro */
-  .grupos {
+  .aprendendo {
     grid-template-columns: 1fr;
+  }
+
+  .meta {
+    padding: 20px;
+    border-radius: 16px;
   }
 
   .grupo {

@@ -80,7 +80,7 @@
   color: var(--cor-texto);
 }
 
-/* Dois cards lado a lado: Front-end e Data */
+/* Back-end em destaque na linha de cima; Front-end e Data lado a lado embaixo */
 .trilhas {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -99,6 +99,28 @@
 .trilha:hover {
   border-color: var(--cor-borda-forte);
   transform: translateY(-2px);
+}
+
+/* Card principal: largura toda, borda mais forte e um brilho no canto */
+.trilha-destaque {
+  grid-column: 1 / -1;
+  border-color: var(--cor-borda-forte);
+  background:
+    radial-gradient(320px 160px at 100% 0%, rgba(120, 211, 193, 0.12), transparent 70%),
+    var(--cor-elevada);
+}
+
+/* Etiqueta "Main focus", empurrada para a direita do cabeçalho */
+.foco {
+  margin-left: auto;
+  padding: 4px 10px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 999px;
+  font-family: var(--fonte-mono);
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+  color: var(--cor-destaque);
 }
 
 .trilha header {
@@ -225,6 +247,56 @@
   transform: translateX(3px);
 }
 
+/* Download do currículo: um botão contornado com as duas versões (EN e PT-BR) dentro */
+.curriculo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 20px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 999px;
+  font: 500 15px/20px var(--fonte);
+  color: var(--cor-texto);
+}
+
+.curriculo-rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.curriculo-rotulo svg {
+  width: 16px;
+  height: 16px;
+  color: var(--cor-destaque);
+}
+
+.curriculo a {
+  padding: 9px 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  background-color: var(--cor-elevada);
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--cor-destaque);
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.curriculo a:hover {
+  border-color: var(--cor-destaque);
+  background-color: var(--cor-destaque);
+  color: var(--cor-fundo);
+}
+
+.curriculo a:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
 /* Entrada: cada bloco sobe 16px e aparece, um depois do outro
    (o reduced-motion global em styles.css desliga a animação) */
 .revelar {
@@ -254,7 +326,7 @@
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: center;
   gap: 64px;
-  margin: 60px;
+  margin: var(--margem-card);
   padding: 64px;
   border: 1px solid var(--cor-borda);
   border-radius: 24px;
@@ -454,7 +526,25 @@
     line-height: 26px;
   }
 
-  /* No celular os cards de Front-end e Data ficam um embaixo do outro */
+  /* Download do currículo mais compacto, para caber na largura do celular */
+  .curriculo {
+    padding-left: 16px;
+    font-size: 14px;
+  }
+
+  .curriculo-rotulo {
+    margin-right: 4px;
+  }
+
+  .curriculo-rotulo svg {
+    display: none;
+  }
+
+  .curriculo a {
+    padding: 9px 10px;
+  }
+
+  /* No celular os cards de Back-end, Front-end e Data ficam um embaixo do outro */
   .trilhas {
     grid-template-columns: 1fr;
   }

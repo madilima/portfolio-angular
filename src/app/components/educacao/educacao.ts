@@ -19,8 +19,13 @@ interface Curso {
 
 interface GrupoDeCursos {
   nome: string;
-  icone: 'codigo' | 'dados';
+  icone: 'banco' | 'codigo' | 'dados';
   cursos: Curso[];
+}
+
+interface Tema {
+  titulo: string;
+  onde: string;
 }
 
 interface Certificado {
@@ -47,7 +52,16 @@ export class Educacao {
       detalhe: 'Expected graduation 07/2027',
       status: 'In progress',
       emAndamento: true,
-      descricao: 'The foundation for working where front-end development and data analysis meet.',
+      descricao: 'The academic foundation for my work as a full stack developer, with a growing focus on the back end.',
+    },
+    {
+      tipo: 'Training program',
+      titulo: 'CWI Crescer · Level 1',
+      instituicao: 'CWI Software',
+      detalhe: '29th edition · 200h · Jul – Aug 2026',
+      status: 'Completed',
+      emAndamento: false,
+      descricao: 'Object-oriented programming, databases, HTML/CSS and JavaScript, practiced in hands-on projects.',
     },
     {
       tipo: 'Languages',
@@ -58,15 +72,31 @@ export class Educacao {
     },
   ];
 
-  // Cursos técnicos, separados como as trilhas do sobre
+  // O que estou estudando agora no programa de formação da CWI
+  protected readonly aprendendo: Tema[] = [
+    { titulo: 'Java with Spring Boot', onde: 'CWI Crescer' },
+    { titulo: 'Application security', onde: 'CWI Crescer' },
+    { titulo: 'DevOps', onde: 'CWI Crescer' },
+    { titulo: 'AI-assisted development', onde: 'CWI Crescer' },
+  ];
+
+  // Cursos técnicos, separados como as trilhas do sobre (back-end primeiro)
   protected readonly grupos: GrupoDeCursos[] = [
     {
-      nome: 'Development',
+      nome: 'Back-end & databases',
+      icone: 'banco',
+      cursos: [
+        { titulo: 'Java', escola: 'Rocketseat' },
+        { titulo: 'SQL', escola: 'Rocketseat' },
+        { titulo: 'Database Fundamentals', escola: 'Udemy' },
+      ],
+    },
+    {
+      nome: 'Full stack & front-end',
       icone: 'codigo',
       cursos: [
         { titulo: 'Full Stack Development', escola: 'Rocketseat', topicos: ['Java', 'JavaScript', 'TypeScript', 'React'] },
         { titulo: 'React', escola: 'Rocketseat' },
-        { titulo: 'Java', escola: 'Rocketseat' },
       ],
     },
     {
@@ -75,8 +105,6 @@ export class Educacao {
       cursos: [
         { titulo: 'Data Analysis', escola: 'Rocketseat', emAndamento: true },
         { titulo: 'Power BI', escola: 'Data Science Academy', emAndamento: true },
-        { titulo: 'SQL', escola: 'Rocketseat' },
-        { titulo: 'Database Fundamentals', escola: 'Udemy' },
         { titulo: 'Advanced Excel', escola: 'Udemy' },
       ],
     },

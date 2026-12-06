@@ -1,9 +1,10 @@
   <section id="educacao" class="card" aria-labelledby="educacao-titulo">
     <div class="cabecalho">
-      <p class="rotulo"><b>02</b> Education</p>
+      <p class="rotulo"><b>03</b> Education</p>
       <h2 id="educacao-titulo" class="titulo">Always <span class="brilho">learning</span>.</h2>
       <p class="bio">
-        A degree in progress at <strong>Unisinos</strong>, plus technical training in full stack development and data analysis.
+        A degree in progress at <strong>Unisinos</strong>, the <strong>CWI Crescer</strong> training program and courses
+        that keep pushing me toward the back end: Java, SQL and databases.
       </p>
     </div>
 
@@ -33,13 +34,39 @@
     </ol>
 
     <div class="bloco">
+      <h3 class="subtitulo">Learning right now</h3>
+
+      <ul class="aprendendo">
+        @for (tema of aprendendo; track tema.titulo) {
+          <li class="tema">
+            <p class="tema-titulo">{{ tema.titulo }}</p>
+            <p class="tema-onde">{{ tema.onde }}</p>
+          </li>
+        }
+      </ul>
+
+      <aside class="meta" aria-labelledby="meta-titulo">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6" /><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6" /><circle cx="10" cy="10" r="0.9" fill="currentColor" /></svg>
+        <div>
+          <p id="meta-titulo" class="meta-rotulo">Next goal</p>
+          <p class="meta-texto">
+            Put <strong>Java</strong>, <strong>Spring Boot</strong> and <strong>SQL</strong> into practice on real back-end
+            projects: building APIs, modeling databases and writing solid queries.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="bloco">
       <h3 class="subtitulo">Technical training</h3>
 
       <div class="grupos">
         @for (grupo of grupos; track grupo.nome) {
           <article class="grupo">
             <header>
-              @if (grupo.icone === 'codigo') {
+              @if (grupo.icone === 'banco') {
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><ellipse cx="10" cy="5" rx="6" ry="2.5" stroke="currentColor" stroke-width="1.6" /><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5M4 10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5" stroke="currentColor" stroke-width="1.6" /></svg>
+              } @else if (grupo.icone === 'codigo') {
                 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
               } @else {
                 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16V10M10 16V4M16 16v-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
