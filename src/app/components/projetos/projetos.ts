@@ -128,20 +128,6 @@ export class Projetos {
       site: 'https://madu.dev/',
     },
     {
-      titulo: 'Sorting Hat',
-      descricao: {
-        en: 'The Sorting Hat picks a Hogwarts house for each student on the list, and you can still swap it afterwards.',
-        pt: 'O Chapéu Seletor escolhe uma casa de Hogwarts para cada estudante da lista, e ainda dá para trocar depois.',
-      },
-      imagem: 'assets/imagens/projeto-sorting-hat.jpg',
-      imagemAlt: {
-        en: 'Sorting Hat page on a parchment pinboard, with the four Hogwarts house crests',
-        pt: 'Página do Chapéu Seletor num mural de pergaminho, com os brasões das quatro casas de Hogwarts',
-      },
-      tecnologias: [tecnologias.typescript, tecnologias.angular],
-      repositorio: 'https://github.com/madilima/sorting-hat',
-    },
-    {
       titulo: 'Favorite Things',
       descricao: {
         en: 'A showcase of my favorite movies, animations, series, games and books, each with its own page.',
