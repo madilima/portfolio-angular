@@ -1,37 +1,47 @@
 <section id="educacao" class="secao" aria-labelledby="educacao-titulo">
   <div class="secao-topo">
-    <p class="secao-rotulo">Education</p>
-    <h2 id="educacao-titulo" class="secao-titulo">Always <span class="destaque">learning</span>.</h2>
-    <p class="secao-bio">
-      A degree in progress at <strong>Unisinos</strong>, the <strong>CWI Crescer</strong> training program and courses
-      that keep pushing me toward the back end: Java, SQL and databases.
-    </p>
+    <p class="secao-rotulo">{{ idioma.tr(textos.rotulo) }}</p>
+    @if (idioma.atual() === 'pt') {
+      <h2 id="educacao-titulo" class="secao-titulo">Sempre <span class="destaque">aprendendo</span>.</h2>
+      <p class="secao-bio">
+        Graduação em andamento na <strong>Unisinos</strong>, o programa de formação <strong>CWI Crescer</strong> e cursos
+        que me levam cada vez mais para o back-end: Java, SQL e bancos de dados.
+      </p>
+    } @else {
+      <h2 id="educacao-titulo" class="secao-titulo">Always <span class="destaque">learning</span>.</h2>
+      <p class="secao-bio">
+        A degree in progress at <strong>Unisinos</strong>, the <strong>CWI Crescer</strong> training program and courses
+        that keep pushing me toward the back end: Java, SQL and databases.
+      </p>
+    }
   </div>
 
   <ul class="formacoes">
-    @for (item of formacoes; track item.titulo) {
+    @for (item of formacoes; track item.instituicao) {
       <li class="formacao">
         <header>
-          <p class="tipo">{{ item.tipo }}</p>
-          <p class="status" [class.andamento]="item.emAndamento">{{ item.status }}</p>
+          <p class="tipo">{{ idioma.tr(item.tipo) }}</p>
+          <p class="status" [class.andamento]="item.emAndamento">
+            {{ idioma.tr(item.emAndamento ? textos.emAndamento : textos.concluido) }}
+          </p>
         </header>
 
-        <h3>{{ item.titulo }}</h3>
+        <h3>{{ idioma.tr(item.titulo) }}</h3>
         <p class="instituicao">{{ item.instituicao }}</p>
         @if (item.detalhe) {
-          <p class="detalhe">{{ item.detalhe }}</p>
+          <p class="detalhe">{{ idioma.tr(item.detalhe) }}</p>
         }
         @if (item.descricao) {
-          <p class="descricao">{{ item.descricao }}</p>
+          <p class="descricao">{{ idioma.tr(item.descricao) }}</p>
         }
       </li>
     }
   </ul>
 
-  <h3 class="subsecao-titulo">Technical training</h3>
+  <h3 class="subsecao-titulo">{{ idioma.tr(textos.cursosTecnicos) }}</h3>
 
   <div class="grupos">
-    @for (grupo of grupos; track grupo.nome) {
+    @for (grupo of grupos; track grupo.icone) {
       <article class="grupo">
         <header>
           @if (grupo.icone === 'banco') {
@@ -41,23 +51,23 @@
           } @else {
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16V10M10 16V4M16 16v-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
           }
-          <h4>{{ grupo.nome }}</h4>
+          <h4>{{ idioma.tr(grupo.nome) }}</h4>
         </header>
 
         <ul class="cursos">
-          @for (curso of grupo.cursos; track curso.titulo) {
+          @for (curso of grupo.cursos; track curso.titulo.en) {
             <li class="curso">
               <div class="curso-topo">
                 <div>
-                  <p class="curso-titulo">{{ curso.titulo }}</p>
+                  <p class="curso-titulo">{{ idioma.tr(curso.titulo) }}</p>
                   <p class="curso-escola">{{ curso.escola }}</p>
                 </div>
                 @if (curso.emAndamento) {
-                  <span class="status andamento">In progress</span>
+                  <span class="status andamento">{{ idioma.tr(textos.emAndamento) }}</span>
                 }
               </div>
               @if (curso.topicos?.length) {
-                <ul class="chips" [attr.aria-label]="'Topics: ' + curso.titulo">
+                <ul class="chips" [attr.aria-label]="idioma.tr(textos.topicos) + idioma.tr(curso.titulo)">
                   @for (topico of curso.topicos; track topico) {
                     <li>{{ topico }}</li>
                   }

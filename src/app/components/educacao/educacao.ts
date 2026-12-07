@@ -1,24 +1,24 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { IdiomaService, Texto } from '../../i18n/idioma';
 
 interface Formacao {
-  tipo: string;
-  titulo: string;
+  tipo: Texto;
+  titulo: Texto;
   instituicao: string;
-  detalhe?: string;
-  status: string;
+  detalhe?: Texto;
   emAndamento: boolean;
-  descricao?: string;
+  descricao?: Texto;
 }
 
 interface Curso {
-  titulo: string;
+  titulo: Texto;
   escola: string;
   emAndamento?: boolean;
   topicos?: string[];
 }
 
 interface GrupoDeCursos {
-  nome: string;
+  nome: Texto;
   icone: 'banco' | 'codigo' | 'dados';
   cursos: Curso[];
 }
@@ -30,33 +30,46 @@ interface GrupoDeCursos {
   templateUrl: './educacao.html',
 })
 export class Educacao {
+  protected readonly idioma = inject(IdiomaService);
+
+  protected readonly textos = {
+    rotulo: { en: 'Education', pt: 'Formação' },
+    cursosTecnicos: { en: 'Technical training', pt: 'Cursos técnicos' },
+    emAndamento: { en: 'In progress', pt: 'Em andamento' },
+    concluido: { en: 'Completed', pt: 'Concluído' },
+    topicos: { en: 'Topics: ', pt: 'Tópicos: ' },
+  } satisfies Record<string, Texto>;
+
   // Conteúdo tirado do currículo; para adicionar um curso, basta incluir mais um item no grupo certo
 
   // Formação principal
   protected readonly formacoes: Formacao[] = [
     {
-      tipo: 'Undergraduate degree',
-      titulo: 'Systems Analysis and Development',
+      tipo: { en: 'Undergraduate degree', pt: 'Graduação' },
+      titulo: { en: 'Systems Analysis and Development', pt: 'Análise e Desenvolvimento de Sistemas' },
       instituicao: 'Unisinos',
-      detalhe: 'Expected graduation 07/2027',
-      status: 'In progress',
+      detalhe: { en: 'Expected graduation 07/2027', pt: 'Conclusão prevista em 07/2027' },
       emAndamento: true,
-      descricao: 'The academic foundation for my work as a full stack developer, with a growing focus on the back end.',
+      descricao: {
+        en: 'The academic foundation for my work as a full stack developer, with a growing focus on the back end.',
+        pt: 'A base acadêmica do meu trabalho como desenvolvedora full stack, com foco crescente no back-end.',
+      },
     },
     {
-      tipo: 'Training program',
-      titulo: 'CWI Crescer · Level 1',
+      tipo: { en: 'Training program', pt: 'Programa de formação' },
+      titulo: { en: 'CWI Crescer · Level 1', pt: 'CWI Crescer · Nível 1' },
       instituicao: 'CWI Software',
-      detalhe: '29th edition · 200h · Jul – Aug 2026',
-      status: 'Completed',
+      detalhe: { en: '29th edition · 200h · Jul – Aug 2026', pt: '29ª edição · 200h · jul – ago 2026' },
       emAndamento: false,
-      descricao: 'Object-oriented programming, databases, HTML/CSS and JavaScript, practiced in hands-on projects.',
+      descricao: {
+        en: 'Object-oriented programming, databases, HTML/CSS and JavaScript, practiced in hands-on projects.',
+        pt: 'Programação orientada a objetos, bancos de dados, HTML/CSS e JavaScript, praticados em projetos.',
+      },
     },
     {
-      tipo: 'Languages',
-      titulo: 'English and Spanish',
+      tipo: { en: 'Languages', pt: 'Idiomas' },
+      titulo: { en: 'English and Spanish', pt: 'Inglês e Espanhol' },
       instituicao: 'Eagle',
-      status: 'In progress',
       emAndamento: true,
     },
   ];
@@ -64,30 +77,34 @@ export class Educacao {
   // Cursos técnicos, separados como as trilhas do sobre (back-end primeiro)
   protected readonly grupos: GrupoDeCursos[] = [
     {
-      nome: 'Back-end & databases',
+      nome: { en: 'Back-end & databases', pt: 'Back-end e bancos de dados' },
       icone: 'banco',
       cursos: [
-        { titulo: 'Java', escola: 'Rocketseat' },
-        { titulo: 'SQL', escola: 'Rocketseat' },
-        { titulo: 'Database Fundamentals', escola: 'Udemy' },
+        { titulo: { en: 'Java', pt: 'Java' }, escola: 'Rocketseat' },
+        { titulo: { en: 'SQL', pt: 'SQL' }, escola: 'Rocketseat' },
+        { titulo: { en: 'Database Fundamentals', pt: 'Fundamentos de Banco de Dados' }, escola: 'Udemy' },
       ],
     },
     {
-      nome: 'Full stack & front-end',
+      nome: { en: 'Full stack & front-end', pt: 'Full stack e front-end' },
       icone: 'codigo',
       cursos: [
-        { titulo: 'Full Stack Development', escola: 'Rocketseat', topicos: ['Java', 'JavaScript', 'TypeScript', 'React'] },
-        { titulo: 'React', escola: 'Rocketseat' },
-        { titulo: 'QA: Test Planning', escola: 'Alura' },
+        {
+          titulo: { en: 'Full Stack Development', pt: 'Desenvolvimento Full Stack' },
+          escola: 'Rocketseat',
+          topicos: ['Java', 'JavaScript', 'TypeScript', 'React'],
+        },
+        { titulo: { en: 'React', pt: 'React' }, escola: 'Rocketseat' },
+        { titulo: { en: 'QA: Test Planning', pt: 'QA: Planejamento de Testes' }, escola: 'Alura' },
       ],
     },
     {
-      nome: 'Data',
+      nome: { en: 'Data', pt: 'Dados' },
       icone: 'dados',
       cursos: [
-        { titulo: 'Data Analysis', escola: 'Rocketseat', emAndamento: true },
-        { titulo: 'Power BI', escola: 'Data Science Academy', emAndamento: true },
-        { titulo: 'Advanced Excel', escola: 'Udemy' },
+        { titulo: { en: 'Data Analysis', pt: 'Análise de Dados' }, escola: 'Rocketseat', emAndamento: true },
+        { titulo: { en: 'Power BI', pt: 'Power BI' }, escola: 'Data Science Academy', emAndamento: true },
+        { titulo: { en: 'Advanced Excel', pt: 'Excel Avançado' }, escola: 'Udemy' },
       ],
     },
   ];

@@ -6,6 +6,8 @@ describe('Menu', () => {
   let fixture: ComponentFixture<Menu>;
 
   beforeEach(async () => {
+    // Começa sempre do idioma padrão, sem escolha salva de um teste anterior
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [Menu],
     }).compileComponents();
@@ -17,5 +19,21 @@ describe('Menu', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should switch the site language between English and Portuguese', async () => {
+    const elemento = fixture.nativeElement as HTMLElement;
+    const primeiroLink = () => elemento.querySelector('.navegacao-item')?.textContent?.trim();
+
+    (elemento.querySelector('button[lang="pt-BR"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(primeiroLink()).toBe('Sobre');
+    expect(document.documentElement.lang).toBe('pt-BR');
+    expect(localStorage.getItem('portfolio-idioma')).toBe('pt');
+
+    (elemento.querySelector('button[lang="en"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(primeiroLink()).toBe('About');
+    expect(document.documentElement.lang).toBe('en');
   });
 });

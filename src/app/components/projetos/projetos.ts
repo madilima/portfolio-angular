@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { IdiomaService, Texto } from '../../i18n/idioma';
 
 interface Tecnologia {
   nome: string;
@@ -7,9 +8,9 @@ interface Tecnologia {
 
 interface Projeto {
   titulo: string;
-  descricao: string;
+  descricao: Texto;
   imagem: string;
-  imagemAlt: string;
+  imagemAlt: Texto;
   // Parte da foto que aparece no recorte 16:9 (object-position); o padrão é o centro
   foco?: string;
   tecnologias: Tecnologia[];
@@ -38,68 +39,119 @@ const tecnologias = {
   templateUrl: './projetos.html',
 })
 export class Projetos {
+  protected readonly idioma = inject(IdiomaService);
+
+  protected readonly textos = {
+    rotulo: { en: 'Projects', pt: 'Projetos' },
+    codigo: { en: 'Code', pt: 'Código' },
+    site: { en: 'Live site', pt: 'Ver site' },
+    codigoAria: { en: ': source code on GitHub', pt: ': código no GitHub' },
+    siteAria: { en: ': live site', pt: ': site no ar' },
+    tecnologias: { en: 'Technologies: ', pt: 'Tecnologias: ' },
+  } satisfies Record<string, Texto>;
+
   // Os projetos full stack com back-end em Java vêm primeiro; o primeiro da lista aparece em destaque.
   // Para adicionar um projeto, basta incluir mais um item na lista (a foto vai em public/assets/imagens)
   protected readonly projetos: Projeto[] = [
     {
       titulo: 'Lê+',
-      descricao:
-        'A library management system: a Spring Boot REST API with loan, renewal and late fee rules modeled in the domain, a Flyway-versioned PostgreSQL schema and tests, plus an Angular admin dashboard.',
+      descricao: {
+        en: 'A library management system: a Spring Boot REST API with loan, renewal and late fee rules modeled in the domain, a Flyway-versioned PostgreSQL schema and tests, plus an Angular admin dashboard.',
+        pt: 'Sistema de gerenciamento de biblioteca: API REST em Spring Boot com regras de empréstimo, renovação e multa por atraso modeladas no domínio, schema PostgreSQL versionado com Flyway e testes, além de um painel administrativo em Angular.',
+      },
       imagem: 'assets/imagens/projeto-lemais.jpg',
-      imagemAlt: 'Lê+ dashboard, with indicators for books, open loans, overdue returns and pending fees, and lists of overdue and upcoming returns',
+      imagemAlt: {
+        en: 'Lê+ dashboard, with indicators for books, open loans, overdue returns and pending fees, and lists of overdue and upcoming returns',
+        pt: 'Painel do Lê+, com indicadores de livros, empréstimos em aberto, devoluções em atraso e multas pendentes, e listas de devoluções atrasadas e próximas',
+      },
       foco: 'left top',
       tecnologias: [tecnologias.java, tecnologias.spring, tecnologias.postgresql, tecnologias.angular, tecnologias.typescript],
       repositorio: 'https://github.com/madilima/biblioteca-lemais',
     },
     {
       titulo: 'Konecta',
-      descricao:
-        'A full stack social network: a Spring Boot REST API with JWT login, roles and PostgreSQL, and an Angular app with feed, friends, chat, communities and an admin panel.',
+      descricao: {
+        en: 'A full stack social network: a Spring Boot REST API with JWT login, roles and PostgreSQL, and an Angular app with feed, friends, chat, communities and an admin panel.',
+        pt: 'Rede social full stack: API REST em Spring Boot com login JWT, perfis de acesso e PostgreSQL, e um app Angular com feed, amigos, chat, comunidades e painel de administração.',
+      },
       imagem: 'assets/imagens/projeto-konecta.jpg',
-      imagemAlt: 'Konecta feed, with the profile card, a new post form, friend requests, messages and a photo post',
+      imagemAlt: {
+        en: 'Konecta feed, with the profile card, a new post form, friend requests, messages and a photo post',
+        pt: 'Feed do Konecta, com o cartão de perfil, o formulário de novo post, pedidos de amizade, mensagens e um post com foto',
+      },
       foco: 'center top',
       tecnologias: [tecnologias.java, tecnologias.spring, tecnologias.postgresql, tecnologias.angular, tecnologias.typescript],
       repositorio: 'https://github.com/madilima/konecta',
     },
     {
       titulo: 'Refund System',
-      descricao: 'Refund requests with receipt upload, login and an admin panel to review them.',
+      descricao: {
+        en: 'Refund requests with receipt upload, login and an admin panel to review them.',
+        pt: 'Solicitações de reembolso com envio de comprovante, login e um painel de administração para analisá-las.',
+      },
       imagem: 'assets/imagens/projeto-refund-system.jpg',
-      imagemAlt: 'Refund request form, with name, category, amount and receipt fields',
+      imagemAlt: {
+        en: 'Refund request form, with name, category, amount and receipt fields',
+        pt: 'Formulário de solicitação de reembolso, com campos de nome, categoria, valor e comprovante',
+      },
       tecnologias: [tecnologias.typescript, tecnologias.react, tecnologias.tailwind],
       repositorio: 'https://github.com/madilima/refund-system',
     },
     {
       titulo: 'VS Code Portfolio',
-      descricao: 'My portfolio styled as a VS Code window, with an explorer, tabs and syntax highlighting.',
+      descricao: {
+        en: 'My portfolio styled as a VS Code window, with an explorer, tabs and syntax highlighting.',
+        pt: 'Meu portfólio no estilo de uma janela do VS Code, com explorador de arquivos, abas e destaque de sintaxe.',
+      },
       imagem: 'assets/imagens/projeto-vscode-portfolio.jpg',
-      imagemAlt: 'Portfolio styled as VS Code, with the file me.md open in the editor',
+      imagemAlt: {
+        en: 'Portfolio styled as VS Code, with the file me.md open in the editor',
+        pt: 'Portfólio no estilo do VS Code, com o arquivo me.md aberto no editor',
+      },
       tecnologias: [tecnologias.typescript, tecnologias.react, tecnologias.tailwind],
       repositorio: 'https://github.com/madilima/vscode-portfolio',
       site: 'https://madu.dev/',
     },
     {
       titulo: 'Sorting Hat',
-      descricao: 'The Sorting Hat picks a Hogwarts house for each student on the list, and you can still swap it afterwards.',
+      descricao: {
+        en: 'The Sorting Hat picks a Hogwarts house for each student on the list, and you can still swap it afterwards.',
+        pt: 'O Chapéu Seletor escolhe uma casa de Hogwarts para cada estudante da lista, e ainda dá para trocar depois.',
+      },
       imagem: 'assets/imagens/projeto-sorting-hat.jpg',
-      imagemAlt: 'Sorting Hat page on a parchment pinboard, with the four Hogwarts house crests',
+      imagemAlt: {
+        en: 'Sorting Hat page on a parchment pinboard, with the four Hogwarts house crests',
+        pt: 'Página do Chapéu Seletor num mural de pergaminho, com os brasões das quatro casas de Hogwarts',
+      },
       tecnologias: [tecnologias.typescript, tecnologias.angular],
       repositorio: 'https://github.com/madilima/sorting-hat',
     },
     {
       titulo: 'Favorite Things',
-      descricao: 'A showcase of my favorite movies, animations, series, games and books, each with its own page.',
+      descricao: {
+        en: 'A showcase of my favorite movies, animations, series, games and books, each with its own page.',
+        pt: 'Uma vitrine dos meus filmes, animações, séries, jogos e livros favoritos, cada um com sua própria página.',
+      },
       imagem: 'assets/imagens/projeto-favorite-things.jpg',
-      imagemAlt: 'Favorite Things home page, with a menu of categories and cards for movies and animations',
+      imagemAlt: {
+        en: 'Favorite Things home page, with a menu of categories and cards for movies and animations',
+        pt: 'Página inicial do Favorite Things, com um menu de categorias e cards de filmes e animações',
+      },
       foco: 'left center',
       tecnologias: [tecnologias.javascript, tecnologias.react],
       repositorio: 'https://github.com/madilima/favorite-things',
     },
     {
       titulo: 'Convert',
-      descricao: 'Converts 14 foreign currencies into Brazilian reais, showing the exchange rate next to the total.',
+      descricao: {
+        en: 'Converts 14 foreign currencies into Brazilian reais, showing the exchange rate next to the total.',
+        pt: 'Converte 14 moedas estrangeiras para reais, mostrando a cotação ao lado do total.',
+      },
       imagem: 'assets/imagens/projeto-convert.jpg',
-      imagemAlt: 'Currency converter turning 1000 Kuwaiti dinars into 17,320.00 reais',
+      imagemAlt: {
+        en: 'Currency converter turning 1000 Kuwaiti dinars into 17,320.00 reais',
+        pt: 'Conversor de moedas transformando 1000 dinares kuwaitianos em 17.320,00 reais',
+      },
       foco: '50% 61%',
       tecnologias: [tecnologias.html, tecnologias.css, tecnologias.javascript],
       repositorio: 'https://github.com/madilima/convert',

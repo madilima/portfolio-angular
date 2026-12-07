@@ -74,6 +74,69 @@
   color: var(--cor-destaque);
 }
 
+/* Links à direita, logo antes do switch de idioma */
+.navegacao {
+  margin-left: auto;
+}
+
+.acoes {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- Switch de idioma (EN | PT) ---------- */
+
+.idiomas {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 10px;
+}
+
+/* Fundo da opção escolhida; desliza para a direita quando o idioma é PT */
+.idiomas-marcador {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 7px;
+  background-color: var(--cor-destaque);
+  transition: transform 0.2s ease;
+}
+
+.idiomas.pt .idiomas-marcador {
+  transform: translateX(100%);
+}
+
+.idiomas button {
+  position: relative;
+  min-width: 38px;
+  height: 30px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.idiomas button:hover {
+  color: var(--cor-texto);
+}
+
+.idiomas button.ativo {
+  color: var(--cor-fundo);
+}
+
 .botao-menu {
   display: none;
   flex: none;
