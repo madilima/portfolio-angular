@@ -54,6 +54,21 @@ export class Projetos {
   // Para adicionar um projeto, basta incluir mais um item na lista (a foto vai em public/assets/imagens)
   protected readonly projetos: Projeto[] = [
     {
+      titulo: 'Meu Caixa',
+      descricao: {
+        en: 'A digital bank with spending tracking: a Spring Boot REST API built with OOP (an abstract account with checking and savings subclasses), Pix with night and daily limits, investments with compound interest and income tax, PostgreSQL with Flyway and tests with JUnit and Mockito, plus an Angular app with spending charts.',
+        pt: 'Banco digital com controle de gastos: API REST em Spring Boot modelada com POO (conta abstrata com corrente e poupança como subclasses), Pix com limite noturno e diário, investimentos com juros compostos e IR, PostgreSQL com Flyway e testes com JUnit e Mockito, além de um app Angular com gráficos de gastos.',
+      },
+      imagem: 'assets/imagens/projeto-meu-caixa.jpg',
+      imagemAlt: {
+        en: 'Meu Caixa dashboard, with net worth, account balances, a 6-month income vs. expenses chart, spending by category and recent transactions',
+        pt: 'Painel do Meu Caixa, com patrimônio, saldos das contas, gráfico de entradas e saídas dos últimos 6 meses, gastos por categoria e últimas movimentações',
+      },
+      foco: 'left top',
+      tecnologias: [tecnologias.java, tecnologias.spring, tecnologias.postgresql, tecnologias.angular, tecnologias.typescript],
+      repositorio: 'https://github.com/madilima/meu-caixa',
+    },
+    {
       titulo: 'Lê+',
       descricao: {
         en: 'A library management system: a Spring Boot REST API with loan, renewal and late fee rules modeled in the domain, a Flyway-versioned PostgreSQL schema and tests, plus an Angular admin dashboard.',
