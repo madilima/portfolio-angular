@@ -38,16 +38,28 @@ const tecnologias = {
   templateUrl: './projetos.html',
 })
 export class Projetos {
+  // Os projetos full stack com back-end em Java vêm primeiro; o primeiro da lista aparece em destaque.
   // Para adicionar um projeto, basta incluir mais um item na lista (a foto vai em public/assets/imagens)
   protected readonly projetos: Projeto[] = [
     {
-      titulo: 'VS Code Portfolio',
-      descricao: 'My portfolio styled as a VS Code window, with an explorer, tabs and syntax highlighting.',
-      imagem: 'assets/imagens/projeto-vscode-portfolio.jpg',
-      imagemAlt: 'Portfolio styled as VS Code, with the file me.md open in the editor',
-      tecnologias: [tecnologias.typescript, tecnologias.react, tecnologias.tailwind],
-      repositorio: 'https://github.com/madilima/vscode-portfolio',
-      site: 'https://madu.dev/',
+      titulo: 'Lê+',
+      descricao:
+        'A library management system: a Spring Boot REST API with loan, renewal and late fee rules modeled in the domain, a Flyway-versioned PostgreSQL schema and tests, plus an Angular admin dashboard.',
+      imagem: 'assets/imagens/projeto-lemais.jpg',
+      imagemAlt: 'Lê+ dashboard, with indicators for books, open loans, overdue returns and pending fees, and lists of overdue and upcoming returns',
+      foco: 'left top',
+      tecnologias: [tecnologias.java, tecnologias.spring, tecnologias.postgresql, tecnologias.angular, tecnologias.typescript],
+      repositorio: 'https://github.com/madilima/biblioteca-lemais',
+    },
+    {
+      titulo: 'Konecta',
+      descricao:
+        'A full stack social network: a Spring Boot REST API with JWT login, roles and PostgreSQL, and an Angular app with feed, friends, chat, communities and an admin panel.',
+      imagem: 'assets/imagens/projeto-konecta.jpg',
+      imagemAlt: 'Konecta feed, with the profile card, a new post form, friend requests, messages and a photo post',
+      foco: 'center top',
+      tecnologias: [tecnologias.java, tecnologias.spring, tecnologias.postgresql, tecnologias.angular, tecnologias.typescript],
+      repositorio: 'https://github.com/madilima/konecta',
     },
     {
       titulo: 'Refund System',
@@ -56,6 +68,15 @@ export class Projetos {
       imagemAlt: 'Refund request form, with name, category, amount and receipt fields',
       tecnologias: [tecnologias.typescript, tecnologias.react, tecnologias.tailwind],
       repositorio: 'https://github.com/madilima/refund-system',
+    },
+    {
+      titulo: 'VS Code Portfolio',
+      descricao: 'My portfolio styled as a VS Code window, with an explorer, tabs and syntax highlighting.',
+      imagem: 'assets/imagens/projeto-vscode-portfolio.jpg',
+      imagemAlt: 'Portfolio styled as VS Code, with the file me.md open in the editor',
+      tecnologias: [tecnologias.typescript, tecnologias.react, tecnologias.tailwind],
+      repositorio: 'https://github.com/madilima/vscode-portfolio',
+      site: 'https://madu.dev/',
     },
     {
       titulo: 'Sorting Hat',
@@ -82,26 +103,6 @@ export class Projetos {
       foco: '50% 61%',
       tecnologias: [tecnologias.html, tecnologias.css, tecnologias.javascript],
       repositorio: 'https://github.com/madilima/convert',
-    },
-    {
-      titulo: 'Konecta',
-      descricao:
-        'A full stack social network: a Spring Boot REST API with JWT login, roles and PostgreSQL, and an Angular app with feed, friends, chat, communities and an admin panel.',
-      imagem: 'assets/imagens/projeto-konecta.jpg',
-      imagemAlt: 'Konecta feed, with the profile card, a new post form, friend requests, messages and a photo post',
-      foco: 'center top',
-      tecnologias: [tecnologias.java, tecnologias.spring, tecnologias.postgresql, tecnologias.angular, tecnologias.typescript],
-      repositorio: 'https://github.com/madilima/konecta',
-    },
-    {
-      titulo: 'Lê+',
-      descricao:
-        'A library management system: a Spring Boot REST API with loan, renewal and late fee rules modeled in the domain, a Flyway-versioned PostgreSQL schema and tests, plus an Angular admin dashboard.',
-      imagem: 'assets/imagens/projeto-lemais.jpg',
-      imagemAlt: 'Lê+ dashboard, with indicators for books, open loans, overdue returns and pending fees, and lists of overdue and upcoming returns',
-      foco: 'center top',
-      tecnologias: [tecnologias.java, tecnologias.spring, tecnologias.postgresql, tecnologias.angular, tecnologias.typescript],
-      repositorio: 'https://github.com/madilima/biblioteca-lemais',
     },
   ];
 }

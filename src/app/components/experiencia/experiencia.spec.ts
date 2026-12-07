@@ -19,8 +19,8 @@ describe('Experiencia', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should list each role in the timeline', () => {
-    const itens = (fixture.nativeElement as HTMLElement).querySelectorAll('.etapa');
+  it('should list each role', () => {
+    const itens = (fixture.nativeElement as HTMLElement).querySelectorAll('.emprego');
     expect(itens.length).toBe(3);
   });
 });

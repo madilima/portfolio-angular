@@ -1,119 +1,72 @@
-  <section id="educacao" class="card" aria-labelledby="educacao-titulo">
-    <div class="cabecalho">
-      <p class="rotulo"><b>03</b> Education</p>
-      <h2 id="educacao-titulo" class="titulo">Always <span class="brilho">learning</span>.</h2>
-      <p class="bio">
-        A degree in progress at <strong>Unisinos</strong>, the <strong>CWI Crescer</strong> training program and courses
-        that keep pushing me toward the back end: Java, SQL and databases.
-      </p>
-    </div>
+<section id="educacao" class="secao" aria-labelledby="educacao-titulo">
+  <div class="secao-topo">
+    <p class="secao-rotulo">Education</p>
+    <h2 id="educacao-titulo" class="secao-titulo">Always <span class="destaque">learning</span>.</h2>
+    <p class="secao-bio">
+      A degree in progress at <strong>Unisinos</strong>, the <strong>CWI Crescer</strong> training program and courses
+      that keep pushing me toward the back end: Java, SQL and databases.
+    </p>
+  </div>
 
-    <ol class="linha-do-tempo">
-      @for (item of formacoes; track item.titulo; let i = $index) {
-        <li class="etapa">
-          <span class="marcador" aria-hidden="true"></span>
-          <article class="etapa-card">
-            <header>
-              <p class="tipo"><b>{{ (i + 1).toString().padStart(2, '0') }}</b> {{ item.tipo }}</p>
-              <p class="status" [class.status-andamento]="item.emAndamento">{{ item.status }}</p>
-            </header>
+  <ul class="formacoes">
+    @for (item of formacoes; track item.titulo) {
+      <li class="formacao">
+        <header>
+          <p class="tipo">{{ item.tipo }}</p>
+          <p class="status" [class.andamento]="item.emAndamento">{{ item.status }}</p>
+        </header>
 
-            <h3>{{ item.titulo }}</h3>
-            <p class="instituicao">
-              {{ item.instituicao }}
-              @if (item.detalhe) {
-                <span>· {{ item.detalhe }}</span>
-              }
-            </p>
-            @if (item.descricao) {
-              <p class="descricao">{{ item.descricao }}</p>
-            }
-          </article>
-        </li>
-      }
-    </ol>
-
-    <div class="bloco">
-      <h3 class="subtitulo">Learning right now</h3>
-
-      <ul class="aprendendo">
-        @for (tema of aprendendo; track tema.titulo) {
-          <li class="tema">
-            <p class="tema-titulo">{{ tema.titulo }}</p>
-            <p class="tema-onde">{{ tema.onde }}</p>
-          </li>
+        <h3>{{ item.titulo }}</h3>
+        <p class="instituicao">{{ item.instituicao }}</p>
+        @if (item.detalhe) {
+          <p class="detalhe">{{ item.detalhe }}</p>
         }
-      </ul>
+        @if (item.descricao) {
+          <p class="descricao">{{ item.descricao }}</p>
+        }
+      </li>
+    }
+  </ul>
 
-      <aside class="meta" aria-labelledby="meta-titulo">
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6" /><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6" /><circle cx="10" cy="10" r="0.9" fill="currentColor" /></svg>
-        <div>
-          <p id="meta-titulo" class="meta-rotulo">Next goal</p>
-          <p class="meta-texto">
-            Put <strong>Java</strong>, <strong>Spring Boot</strong> and <strong>SQL</strong> into practice on real back-end
-            projects: building APIs, modeling databases and writing solid queries.
-          </p>
-        </div>
-      </aside>
-    </div>
+  <h3 class="subsecao-titulo">Technical training</h3>
 
-    <div class="bloco">
-      <h3 class="subtitulo">Technical training</h3>
+  <div class="grupos">
+    @for (grupo of grupos; track grupo.nome) {
+      <article class="grupo">
+        <header>
+          @if (grupo.icone === 'banco') {
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><ellipse cx="10" cy="5" rx="6" ry="2.5" stroke="currentColor" stroke-width="1.6" /><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5M4 10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5" stroke="currentColor" stroke-width="1.6" /></svg>
+          } @else if (grupo.icone === 'codigo') {
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          } @else {
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16V10M10 16V4M16 16v-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+          }
+          <h4>{{ grupo.nome }}</h4>
+        </header>
 
-      <div class="grupos">
-        @for (grupo of grupos; track grupo.nome) {
-          <article class="grupo">
-            <header>
-              @if (grupo.icone === 'banco') {
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><ellipse cx="10" cy="5" rx="6" ry="2.5" stroke="currentColor" stroke-width="1.6" /><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5M4 10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5" stroke="currentColor" stroke-width="1.6" /></svg>
-              } @else if (grupo.icone === 'codigo') {
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              } @else {
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16V10M10 16V4M16 16v-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
-              }
-              <h4>{{ grupo.nome }}</h4>
-            </header>
-
-            <ul class="cursos">
-              @for (curso of grupo.cursos; track curso.titulo) {
-                <li class="curso">
-                  <div>
-                    <p class="curso-titulo">{{ curso.titulo }}</p>
-                    <p class="curso-escola">{{ curso.escola }}</p>
-                  </div>
-                  @if (curso.emAndamento) {
-                    <span class="tag-andamento">In progress</span>
+        <ul class="cursos">
+          @for (curso of grupo.cursos; track curso.titulo) {
+            <li class="curso">
+              <div class="curso-topo">
+                <div>
+                  <p class="curso-titulo">{{ curso.titulo }}</p>
+                  <p class="curso-escola">{{ curso.escola }}</p>
+                </div>
+                @if (curso.emAndamento) {
+                  <span class="status andamento">In progress</span>
+                }
+              </div>
+              @if (curso.topicos?.length) {
+                <ul class="chips" [attr.aria-label]="'Topics: ' + curso.titulo">
+                  @for (topico of curso.topicos; track topico) {
+                    <li>{{ topico }}</li>
                   }
-                  @if (curso.topicos?.length) {
-                    <ul class="chips" [attr.aria-label]="'Topics: ' + curso.titulo">
-                      @for (topico of curso.topicos; track topico) {
-                        <li>{{ topico }}</li>
-                      }
-                    </ul>
-                  }
-                </li>
+                </ul>
               }
-            </ul>
-          </article>
-        }
-      </div>
-    </div>
-
-    <div class="bloco">
-      <h3 class="subtitulo">Additional certifications</h3>
-
-      <ul class="certificados">
-        @for (certificado of certificados; track certificado.titulo) {
-          <li class="certificado">
-            <p class="certificado-titulo">{{ certificado.titulo }}</p>
-            <p class="certificado-emissor">
-              {{ certificado.emissor }}
-              @if (certificado.cargaHoraria) {
-                <span>· {{ certificado.cargaHoraria }}</span>
-              }
-            </p>
-          </li>
-        }
-      </ul>
-    </div>
-  </section>
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

@@ -1,49 +1,44 @@
-  <section id="projetos" class="card" aria-labelledby="projetos-titulo">
-    <div class="cabecalho">
-      <p class="rotulo"><b>04</b> Projects</p>
-      <h2 id="projetos-titulo" class="titulo">Things I’ve <span class="brilho">built</span>.</h2>
-      <p class="bio">
-        Personal projects where I put what I study into practice, from interfaces and API calls to a full stack
-        social network with a <strong>Java, Spring Boot and SQL</strong> back end.
-      </p>
-    </div>
+<section id="projetos" class="secao" aria-labelledby="projetos-titulo">
+  <div class="secao-topo">
+    <p class="secao-rotulo">Projects</p>
+    <h2 id="projetos-titulo" class="secao-titulo">Things I’ve <span class="destaque">built</span>.</h2>
+    <p class="secao-bio">
+      Personal projects where I put what I study into practice, from full stack systems with a
+      <strong>Java, Spring Boot and PostgreSQL</strong> back end to front-end apps with Angular and React.
+    </p>
+  </div>
 
-    <ul class="projetos">
-      @for (projeto of projetos; track projeto.titulo) {
-        <li>
-          <figure class="projeto">
-            <div class="foto">
-              <img [src]="projeto.imagem" [alt]="projeto.imagemAlt" [style.object-position]="projeto.foco" loading="lazy" />
-            </div>
+  <ul class="projetos">
+    @for (projeto of projetos; track projeto.titulo) {
+      <li class="projeto">
+        <div class="foto">
+          <img [src]="projeto.imagem" [alt]="projeto.imagemAlt" [style.object-position]="projeto.foco" loading="lazy" />
+        </div>
 
-            <figcaption class="legenda">
-              <div class="legenda-topo">
-                <h3>{{ projeto.titulo }}</h3>
+        <div class="corpo">
+          <h3>{{ projeto.titulo }}</h3>
+          <p class="descricao">{{ projeto.descricao }}</p>
 
-                <div class="links">
-                  @if (projeto.site) {
-                    <a class="link" [href]="projeto.site" target="_blank" rel="noopener noreferrer" [attr.aria-label]="projeto.titulo + ': live site'" title="Live site">
-                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                    </a>
-                  }
-                  <a class="link" [href]="projeto.repositorio" target="_blank" rel="noopener noreferrer" [attr.aria-label]="projeto.titulo + ': source code on GitHub'" title="GitHub">
-                    <img src="assets/icones/github.svg" alt="" />
-                  </a>
-                </div>
-              </div>
+          <ul class="tecnologias" [attr.aria-label]="'Technologies: ' + projeto.titulo">
+            @for (tecnologia of projeto.tecnologias; track tecnologia.nome) {
+              <li><img [src]="tecnologia.icone" alt="" />{{ tecnologia.nome }}</li>
+            }
+          </ul>
 
-              <p class="descricao">{{ projeto.descricao }}</p>
-
-              <ul class="tecnologias" [attr.aria-label]="'Technologies: ' + projeto.titulo">
-                @for (tecnologia of projeto.tecnologias; track tecnologia.nome) {
-                  <li [title]="tecnologia.nome">
-                    <img [src]="tecnologia.icone" [alt]="tecnologia.nome" />
-                  </li>
-                }
-              </ul>
-            </figcaption>
-          </figure>
-        </li>
-      }
-    </ul>
-  </section>
+          <div class="links">
+            <a class="botao botao-secundario" [href]="projeto.repositorio" target="_blank" rel="noopener noreferrer" [attr.aria-label]="projeto.titulo + ': source code on GitHub'">
+              <img src="assets/icones/github.svg" alt="" />
+              Code
+            </a>
+            @if (projeto.site) {
+              <a class="botao botao-secundario" [href]="projeto.site" target="_blank" rel="noopener noreferrer" [attr.aria-label]="projeto.titulo + ': live site'">
+                Live site
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+            }
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

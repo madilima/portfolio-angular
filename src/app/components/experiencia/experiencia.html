@@ -1,39 +1,37 @@
-<section id="experiencia" class="card" aria-labelledby="experiencia-titulo">
-  <div class="cabecalho">
-    <p class="rotulo"><b>02</b> Experience</p>
-    <h2 id="experiencia-titulo" class="titulo">Where I’ve <span class="brilho">worked</span>.</h2>
-    <p class="bio">
-      From data to front-end to full stack: each role brought me closer to the <strong>back end</strong>, where I want to grow next.
+<section id="experiencia" class="secao" aria-labelledby="experiencia-titulo">
+  <div class="secao-topo">
+    <p class="secao-rotulo">Experience</p>
+    <h2 id="experiencia-titulo" class="secao-titulo">Where I’ve <span class="destaque">worked</span>.</h2>
+    <p class="secao-bio">
+      From data to front-end to full stack: each role brought me closer to the <strong>back end</strong>, where I want to
+      grow next.
     </p>
   </div>
 
-  <ol class="linha-do-tempo">
-    @for (item of experiencias; track item.cargo; let i = $index) {
-      <li class="etapa">
-        <span class="marcador" aria-hidden="true"></span>
-        <article class="etapa-card">
-          <header>
-            <p class="tipo"><b>{{ (i + 1).toString().padStart(2, '0') }}</b> {{ item.area }}</p>
-            @if (item.periodo) {
-              <p class="status" [class.status-atual]="item.atual">{{ item.periodo }}</p>
-            }
-          </header>
+  <ol class="empregos">
+    @for (item of experiencias; track item.cargo) {
+      <li class="emprego">
+        <header class="emprego-topo">
+          <div>
+            <h3>{{ item.cargo }}</h3>
+            <p class="empresa">{{ item.empresa }} <span>· {{ item.area }}</span></p>
+          </div>
+          @if (item.periodo) {
+            <p class="periodo" [class.atual]="item.atual">{{ item.periodo }}</p>
+          }
+        </header>
 
-          <h3>{{ item.cargo }}</h3>
-          <p class="empresa">{{ item.empresa }}</p>
+        <ul class="atividades">
+          @for (atividade of item.atividades; track atividade) {
+            <li>{{ atividade }}</li>
+          }
+        </ul>
 
-          <ul class="atividades">
-            @for (atividade of item.atividades; track atividade) {
-              <li>{{ atividade }}</li>
-            }
-          </ul>
-
-          <ul class="chips" [attr.aria-label]="'Tools: ' + item.cargo">
-            @for (tecnologia of item.tecnologias; track tecnologia) {
-              <li>{{ tecnologia }}</li>
-            }
-          </ul>
-        </article>
+        <ul class="chips" [attr.aria-label]="'Tools: ' + item.cargo">
+          @for (tecnologia of item.tecnologias; track tecnologia) {
+            <li>{{ tecnologia }}</li>
+          }
+        </ul>
       </li>
     }
   </ol>

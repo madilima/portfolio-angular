@@ -16,8 +16,10 @@
 
   Sem mouse (ou parado por alguns segundos) o dragão voa sozinho.
 
-  Aqui o canvas fica atrás dos cards, então o mouse é ouvido na janela
-  inteira. A função devolve outra que para a animação e solta os eventos.
+  Aqui o canvas fica fixo atrás de toda a página, com fundo transparente:
+  como os cards são opacos, o dragão só aparece nos vazados entre eles.
+  O mouse é ouvido na janela inteira. A função devolve outra que para a
+  animação e solta os eventos.
 */
 
 interface Ponto {
@@ -58,7 +60,6 @@ export function iniciarDragao(canvas: HTMLCanvasElement): () => void {
   if (!contexto) return () => {};
   const ctx: CanvasRenderingContext2D = contexto;
 
-  const fundo = document.createElement('canvas');
   const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let largura = 0;
@@ -263,10 +264,7 @@ export function iniciarDragao(canvas: HTMLCanvasElement): () => void {
     ctx.closePath();
 
     ctx.fillStyle = COR_CABECA;
-    ctx.shadowColor = 'rgba(160, 255, 230, 0.9)';
-    ctx.shadowBlur = 18;
     ctx.fill();
-    ctx.shadowBlur = 0;
 
     // Olhos
     ctx.fillStyle = '#1f5a55';
@@ -279,48 +277,14 @@ export function iniciarDragao(canvas: HTMLCanvasElement): () => void {
   }
 
   function desenhar() {
-    // A janela pode começar com tamanho zero (ex.: aba aberta escondida);
+    // O painel pode começar com tamanho zero (ex.: aba aberta escondida);
     // nesse caso espera o próximo redimensionamento em vez de quebrar o laço.
-    if (!fundo.width || !fundo.height) return;
-    ctx.drawImage(fundo, 0, 0, largura, altura);
-
-    // Um brilho rosado bem fraco acompanha a cabeça.
-    const c = coluna[0];
-    const brilho = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, 240 * escala);
-    brilho.addColorStop(0, 'rgba(255, 170, 220, 0.09)');
-    brilho.addColorStop(1, 'rgba(255, 170, 220, 0)');
-    ctx.fillStyle = brilho;
-    ctx.fillRect(0, 0, largura, altura);
+    if (!largura || !altura) return;
+    ctx.clearRect(0, 0, largura, altura);
 
     ASAS.forEach(desenharAsa);
     desenharColuna();
     desenharCabeca();
-  }
-
-  // O céu (degradê + estrelas) é pintado uma vez por redimensionamento.
-  function pintarFundo() {
-    fundo.width = Math.round(largura * dpr);
-    fundo.height = Math.round(altura * dpr);
-    const f = fundo.getContext('2d')!;
-    f.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const ceu = f.createRadialGradient(
-      largura * 0.6, altura * 0.3, 0,
-      largura * 0.6, altura * 0.3, Math.max(largura, altura) * 0.9
-    );
-    ceu.addColorStop(0, '#1e3a52');
-    ceu.addColorStop(0.55, '#0f2033');
-    ceu.addColorStop(1, '#08111c');
-    f.fillStyle = ceu;
-    f.fillRect(0, 0, largura, altura);
-
-    const estrelas = Math.round((largura * altura) / 9000);
-    for (let i = 0; i < estrelas; i++) {
-      f.beginPath();
-      f.arc(Math.random() * largura, Math.random() * altura, Math.random() * 1.1 + 0.3, 0, Math.PI * 2);
-      f.fillStyle = `rgba(200, 230, 255, ${Math.random() * 0.5 + 0.15})`;
-      f.fill();
-    }
   }
 
   function passo() {
@@ -333,17 +297,17 @@ export function iniciarDragao(canvas: HTMLCanvasElement): () => void {
   // ---------------------------------------------------------------------------
 
   function redimensionar() {
+    const caixa = canvas.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    largura = window.innerWidth;
-    altura = window.innerHeight;
-    escala = Math.max(0.55, Math.min(1.1, Math.min(largura, altura) / 760));
+    largura = caixa.width;
+    altura = caixa.height;
+    escala = Math.max(0.5, Math.min(1.1, Math.min(largura, altura) / 760));
     canvas.width = Math.round(largura * dpr);
     canvas.height = Math.round(altura * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    pintarFundo();
-    if (!coluna.length) criarCorpo();
+    if (!coluna.length && largura && altura) criarCorpo();
   }
 
   let ultimo = performance.now();
@@ -353,17 +317,34 @@ export function iniciarDragao(canvas: HTMLCanvasElement): () => void {
   function quadro(agora: number) {
     acumulado = Math.min(acumulado + (agora - ultimo), 250);
     ultimo = agora;
-    while (acumulado >= QUADRO) {
-      passo();
-      acumulado -= QUADRO;
+    if (!coluna.length) {
+      redimensionar();
+    } else {
+      while (acumulado >= QUADRO) {
+        passo();
+        acumulado -= QUADRO;
+      }
+      desenhar();
     }
-    desenhar();
     pedido = requestAnimationFrame(quadro);
   }
 
+  function iniciar() {
+    if (pedido) return;
+    ultimo = performance.now();
+    pedido = requestAnimationFrame(quadro);
+  }
+
+  function pausar() {
+    cancelAnimationFrame(pedido);
+    pedido = 0;
+  }
+
+  // Posição do mouse relativa ao canvas (que cobre a janela inteira)
   function moverPonteiro(evento: PointerEvent) {
-    ponteiro.x = evento.clientX;
-    ponteiro.y = evento.clientY;
+    const caixa = canvas.getBoundingClientRect();
+    ponteiro.x = evento.clientX - caixa.left;
+    ponteiro.y = evento.clientY - caixa.top;
     ponteiro.ativo = true;
     ponteiro.ultimoMovimento = performance.now();
   }
@@ -379,10 +360,10 @@ export function iniciarDragao(canvas: HTMLCanvasElement): () => void {
   window.addEventListener('resize', redimensionar);
 
   redimensionar();
-  pedido = requestAnimationFrame(quadro);
+  iniciar();
 
   return () => {
-    cancelAnimationFrame(pedido);
+    pausar();
     window.removeEventListener('pointermove', moverPonteiro);
     window.removeEventListener('pointerdown', moverPonteiro);
     raiz.removeEventListener('pointerleave', soltarPonteiro);

@@ -13,12 +13,12 @@ interface LinkDoMenu {
   host: { '(document:keydown.escape)': 'fecharMenu()' },
 })
 export class Menu {
-  // Mesma ordem e numeração das seções da página
+  // Mesma ordem das seções da página
   protected readonly links: LinkDoMenu[] = [
     { id: 'sobre', nome: 'About' },
     { id: 'experiencia', nome: 'Experience' },
-    { id: 'educacao', nome: 'Education' },
     { id: 'projetos', nome: 'Projects' },
+    { id: 'educacao', nome: 'Education' },
     { id: 'contato', nome: 'Contact' },
   ];
 

@@ -1,4 +1,5 @@
-/* Fica fixo atrás de tudo; o mouse é lido na janela, então não precisa de cliques aqui */
+/* Fica fixo atrás de toda a página, sem receber cliques (o mouse é lido na janela).
+   Os cards são opacos, então o dragão só aparece nos vazados entre eles. */
 :host {
   position: fixed;
   inset: 0;

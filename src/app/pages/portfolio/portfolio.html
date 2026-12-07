@@ -1,15 +1,21 @@
+<!-- Dragão no fundo: aparece só nos vazados entre os cards -->
 <app-dragao />
 
 <app-menu />
 
-<main class="mosaico">
+<!-- Ordem pensada para quem recruta: apresentação, experiência, o que já construí, formação e contato -->
+<main class="conteudo">
   <app-sobre />
 
   <app-experiencia />
 
-  <app-educacao />
-
   <app-projetos />
+
+  <app-educacao />
 
   <app-contato />
 </main>
+
+<footer class="rodape">
+  <p>© {{ ano }} Maria Pereira · Built with Angular</p>
+</footer>

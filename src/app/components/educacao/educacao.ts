@@ -23,17 +23,6 @@ interface GrupoDeCursos {
   cursos: Curso[];
 }
 
-interface Tema {
-  titulo: string;
-  onde: string;
-}
-
-interface Certificado {
-  titulo: string;
-  emissor: string;
-  cargaHoraria?: string;
-}
-
 @Component({
   imports: [],
   selector: 'app-educacao',
@@ -41,9 +30,9 @@ interface Certificado {
   templateUrl: './educacao.html',
 })
 export class Educacao {
-  // Conteúdo tirado do currículo; para adicionar um curso ou certificado, basta incluir mais um item na lista certa
+  // Conteúdo tirado do currículo; para adicionar um curso, basta incluir mais um item no grupo certo
 
-  // Linha do tempo: formação
+  // Formação principal
   protected readonly formacoes: Formacao[] = [
     {
       tipo: 'Undergraduate degree',
@@ -72,14 +61,6 @@ export class Educacao {
     },
   ];
 
-  // O que estou estudando agora no programa de formação da CWI
-  protected readonly aprendendo: Tema[] = [
-    { titulo: 'Java with Spring Boot', onde: 'CWI Crescer' },
-    { titulo: 'Application security', onde: 'CWI Crescer' },
-    { titulo: 'DevOps', onde: 'CWI Crescer' },
-    { titulo: 'AI-assisted development', onde: 'CWI Crescer' },
-  ];
-
   // Cursos técnicos, separados como as trilhas do sobre (back-end primeiro)
   protected readonly grupos: GrupoDeCursos[] = [
     {
@@ -97,6 +78,7 @@ export class Educacao {
       cursos: [
         { titulo: 'Full Stack Development', escola: 'Rocketseat', topicos: ['Java', 'JavaScript', 'TypeScript', 'React'] },
         { titulo: 'React', escola: 'Rocketseat' },
+        { titulo: 'QA: Test Planning', escola: 'Alura' },
       ],
     },
     {
@@ -108,11 +90,5 @@ export class Educacao {
         { titulo: 'Advanced Excel', escola: 'Udemy' },
       ],
     },
-  ];
-
-  protected readonly certificados: Certificado[] = [
-    { titulo: 'QA: Test Planning', emissor: 'Alura' },
-    { titulo: 'Financial and Budgetary Administration', emissor: 'Estratégia Concursos', cargaHoraria: '80h' },
-    { titulo: 'Administrative Law', emissor: 'Estratégia Concursos', cargaHoraria: '122h' },
   ];
 }

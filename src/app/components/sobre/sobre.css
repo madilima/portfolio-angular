@@ -1,132 +1,90 @@
+/* Duas colunas: apresentação à esquerda, áreas de atuação à direita */
 .sobre {
-  background-color: #f5f5f5;
-  flex-wrap: wrap;
-}
-
-/* Texto alinhado ao topo do card, na altura da primeira foto, em vez de centralizado */
-.card-content {
-  align-self: start;
-  color: var(--cor-texto);
-}
-
-/* Rótulo pequeno em maiúsculas: o único lugar onde o caixa-alta continua */
-.rotulo {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--cor-destaque);
-}
-
-.rotulo b {
-  font-family: var(--fonte-mono);
-  font-weight: 500;
-  letter-spacing: 0;
-}
-
-.rotulo::after {
-  content: "";
-  width: 48px;
-  height: 1px;
-  background-color: var(--cor-borda-forte);
+  gap: 48px;
+  padding: 56px 48px;
 }
 
 .titulo-principal {
-  max-width: 15ch;
   margin-bottom: 16px;
-  font-size: clamp(34px, 4.2vw, 52px);
-  line-height: 1.08;
+  font-size: clamp(36px, 4.6vw, 52px);
+  line-height: 1.1;
   font-weight: 600;
   letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 
-/* O nome brilha na cor de destaque e nunca quebra de linha */
-.brilho {
+.destaque {
   white-space: nowrap;
-  color: var(--cor-destaque);
-  text-shadow: 0 0 28px rgba(120, 211, 193, 0.45);
 }
 
-.intro {
-  max-width: 30ch;
-  margin-bottom: 16px;
-  font-size: 24px;
-  line-height: 34px;
-  font-weight: 500;
-  text-wrap: balance;
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
 }
 
-.intro em {
-  font-style: normal;
-  color: var(--cor-destaque);
-}
-
-.bio {
-  max-width: 52ch;
-  margin-bottom: 32px;
-  font-size: 18px;
-  line-height: 30px;
+/* Perfis e localização, em texto pequeno abaixo dos botões */
+.links-rapidos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: 24px;
+  font-size: 14px;
   color: var(--cor-texto-suave);
 }
 
-.bio strong {
-  font-weight: 500;
+.links-rapidos a,
+.links-rapidos .local {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.links-rapidos a {
+  text-decoration: none;
   color: var(--cor-texto);
 }
 
-/* Back-end em destaque na linha de cima; Front-end e Data lado a lado embaixo */
+.links-rapidos a:hover {
+  color: var(--cor-destaque);
+}
+
+.links-rapidos img,
+.links-rapidos svg {
+  width: 16px;
+  height: 16px;
+  color: var(--cor-destaque);
+}
+
+/* ---------- Áreas de atuação ---------- */
+
 .trilhas {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .trilha {
-  padding: 24px;
+  padding: 20px;
   border: 1px solid var(--cor-borda);
-  border-radius: 24px;
+  border-radius: 14px;
   background-color: var(--cor-elevada);
-  transition: border-color 0.25s, transform 0.25s;
 }
 
-.trilha:hover {
-  border-color: var(--cor-borda-forte);
-  transform: translateY(-2px);
-}
-
-/* Card principal: largura toda, borda mais forte e um brilho no canto */
-.trilha-destaque {
+/* Back-end ocupa a linha inteira e tem a borda mais forte */
+.trilha-principal {
   grid-column: 1 / -1;
   border-color: var(--cor-borda-forte);
-  background:
-    radial-gradient(320px 160px at 100% 0%, rgba(120, 211, 193, 0.12), transparent 70%),
-    var(--cor-elevada);
-}
-
-/* Etiqueta "Main focus", empurrada para a direita do cabeçalho */
-.foco {
-  margin-left: auto;
-  padding: 4px 10px;
-  border: 1px solid var(--cor-borda-forte);
-  border-radius: 999px;
-  font-family: var(--fonte-mono);
-  font-size: 11px;
-  line-height: 14px;
-  white-space: nowrap;
-  color: var(--cor-destaque);
 }
 
 .trilha header {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 8px;
 }
 
@@ -143,417 +101,45 @@
   font-weight: 600;
 }
 
+.foco {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background-color: rgba(120, 211, 193, 0.12);
+  font-family: var(--fonte-mono);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--cor-destaque);
+}
+
 .trilha p {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   font-size: 14px;
   line-height: 22px;
   color: var(--cor-texto-suave);
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chips li {
-  padding: 5px 10px;
-  border: 1px solid var(--cor-borda);
-  border-radius: 8px;
-  background-color: var(--cor-card);
-  font-family: var(--fonte-mono);
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--cor-destaque);
-}
-
-/* Tracejado = ainda estudando */
-.chips-estudando li {
-  border-style: dashed;
-  border-color: var(--cor-borda-forte);
-  background-color: transparent;
-  color: var(--cor-texto);
-}
-
-.estudando {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 32px;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--cor-texto-suave);
-}
-
-.estudando > span {
-  font-family: var(--fonte-mono);
-  font-size: 12px;
-  color: var(--cor-destaque);
-}
-
-.acoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.botao {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 22px;
-  border-radius: 999px;
-  font: 500 15px/20px var(--fonte);
-  text-decoration: none;
-  transition: background-color 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
-}
-
-.botao-principal {
-  border: 1px solid var(--cor-destaque);
-  background-color: var(--cor-destaque);
-  color: var(--cor-fundo);
-}
-
-.botao-principal:hover {
-  background-color: var(--cor-texto);
-  box-shadow: 0 0 24px rgba(120, 211, 193, 0.35);
-  transform: translateY(-1px);
-}
-
-.botao-secundario {
-  border: 1px solid var(--cor-borda-forte);
-  background-color: transparent;
-  color: var(--cor-texto);
-}
-
-.botao-secundario:hover {
-  border-color: var(--cor-destaque);
-  color: var(--cor-destaque);
-}
-
-.botao:focus-visible {
-  outline: 2px solid var(--cor-destaque);
-  outline-offset: 3px;
-}
-
-.botao svg {
-  width: 16px;
-  height: 16px;
-  transition: transform 0.2s;
-}
-
-.botao-principal:hover svg {
-  transform: translateX(3px);
-}
-
-/* Download do currículo: um botão contornado com as duas versões (EN e PT-BR) dentro */
-.curriculo {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 4px 4px 20px;
-  border: 1px solid var(--cor-borda-forte);
-  border-radius: 999px;
-  font: 500 15px/20px var(--fonte);
-  color: var(--cor-texto);
-}
-
-.curriculo-rotulo {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-right: 8px;
-  white-space: nowrap;
-}
-
-.curriculo-rotulo svg {
-  width: 16px;
-  height: 16px;
-  color: var(--cor-destaque);
-}
-
-.curriculo a {
-  padding: 9px 14px;
-  border: 1px solid var(--cor-borda);
-  border-radius: 999px;
-  background-color: var(--cor-elevada);
-  font-family: var(--fonte-mono);
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--cor-destaque);
-  text-decoration: none;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
-}
-
-.curriculo a:hover {
-  border-color: var(--cor-destaque);
-  background-color: var(--cor-destaque);
-  color: var(--cor-fundo);
-}
-
-.curriculo a:focus-visible {
-  outline: 2px solid var(--cor-destaque);
-  outline-offset: 2px;
-}
-
-/* Entrada: cada bloco sobe 16px e aparece, um depois do outro
-   (o reduced-motion global em styles.css desliga a animação) */
-.revelar {
-  animation: surgir 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.revelar:nth-child(2) { animation-delay: 0.08s; }
-.revelar:nth-child(3) { animation-delay: 0.16s; }
-.revelar:nth-child(4) { animation-delay: 0.24s; }
-.revelar:nth-child(5) { animation-delay: 0.32s; }
-.revelar:nth-child(6) { animation-delay: 0.4s; }
-.revelar:nth-child(7) { animation-delay: 0.48s; }
-
-@keyframes surgir {
-  from {
-    opacity: 0;
-    translate: 0 16px;
-  }
-}
-
-/* Duas colunas: texto à esquerda, pilha de fotos à direita */
-.card {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 64px;
-  margin: var(--margem-card);
-  padding: 64px;
-  border: 1px solid var(--cor-borda);
-  border-radius: 24px;
-  background-color: var(--cor-card);
-  transition: border-color 0.2s;
-}
-
-/* Luz suave vindo de cima à direita + algumas partículas */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(600px 380px at 78% 18%, rgba(120, 211, 193, 0.1), transparent 70%),
-    radial-gradient(1.5px 1.5px at 12% 22%, rgba(120, 211, 193, 0.5), transparent 60%),
-    radial-gradient(1px 1px at 34% 78%, rgba(120, 211, 193, 0.4), transparent 60%),
-    radial-gradient(1.5px 1.5px at 58% 12%, rgba(120, 211, 193, 0.35), transparent 60%),
-    radial-gradient(1px 1px at 47% 52%, rgba(120, 211, 193, 0.3), transparent 60%),
-    radial-gradient(1px 1px at 91% 86%, rgba(120, 211, 193, 0.4), transparent 60%),
-    radial-gradient(1.5px 1.5px at 6% 90%, rgba(120, 211, 193, 0.3), transparent 60%);
-}
-
-.card:hover {
-  border-color: var(--cor-borda-forte);
-}
-
-/* Pilha de fotos: cada foto é uma moldura posicionada dentro deste contêiner */
-.fotos {
-  position: relative;
-  height: 560px;
-}
-
-/* Moldura com legenda, levemente girada como fotos impressas sobre a mesa */
-.foto {
-  position: absolute;
-  z-index: 1;
-  padding: 12px 12px 0;
-  border: 1px solid var(--cor-borda);
-  border-radius: 24px;
-  background-color: var(--cor-fundo);
-  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.6);
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s;
-}
-
-.foto img {
-  width: 100%;
-  height: calc(100% - 40px);
-  object-fit: cover;
-  border-radius: 16px;
-  filter: saturate(0.85);
-  transition: filter 0.35s;
-}
-
-.foto figcaption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 40px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
-  color: var(--cor-texto-suave);
-}
-
-.foto figcaption b {
-  font-weight: 500;
-  color: var(--cor-destaque);
-}
-
-.foto-2 {
-  top: 0;
-  right: 0;
-  width: 44%;
-  height: 270px;
-  transform: rotate(3.5deg);
-}
-
-.foto-3 {
-  right: 0;
-  bottom: 0;
-  width: 44%;
-  height: 270px;
-  transform: rotate(-1.5deg);
-}
-
-/* No hover/foco a foto se endireita e vem para frente */
-.foto:hover,
-.foto:focus-within {
-  z-index: 3;
-  transform: rotate(0) scale(1.03);
-  border-color: var(--cor-borda-forte);
-}
-
-.foto:hover img {
-  filter: none;
-}
-
-.foto:focus-visible {
-  outline: 2px solid var(--cor-destaque);
-  outline-offset: 3px;
-}
-
-/* Anéis de "sonar" atrás das fotos */
-.sonar {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 0;
-  translate: -50% -50%;
-  pointer-events: none;
-}
-
-.sonar span {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  translate: -50% -50%;
-  border: 1px solid var(--cor-borda);
-  border-radius: 50%;
-}
-
-.sonar span:nth-child(1) {
-  width: 260px;
-  height: 260px;
-}
-
-.sonar span:nth-child(2) {
-  width: 400px;
-  height: 400px;
-  opacity: 0.7;
-}
-
-.sonar span:nth-child(3) {
-  width: 540px;
-  height: 540px;
-  opacity: 0.4;
-}
-
-/* Tablet: as fotos viram uma linha de 3 acima do texto */
+/* Tablet: uma coluna só, com as áreas embaixo da apresentação */
 @media (max-width: 960px) {
-  .card {
+  .sobre {
     grid-template-columns: 1fr;
-    gap: 40px;
-    padding: 40px;
-  }
-
-  .fotos {
-    order: -1;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    height: auto;
-  }
-
-  .foto {
-    position: relative;
-    inset: auto;
-    width: auto;
-    height: auto;
-    padding: 8px 8px 0;
-    transform: none;
-  }
-
-  .foto img {
-    height: auto;
-    aspect-ratio: 4 / 5;
-  }
-
-  .foto figcaption {
-    height: 32px;
-    font-size: 11px;
-  }
-
-  .foto figcaption span {
-    display: none;
-  }
-
-  .sonar {
-    display: none;
+    gap: 32px;
+    padding: 40px 32px;
   }
 }
 
 @media (max-width: 767px) {
-  .card {
-    gap: 24px;
-    padding: 24px 16px;
+  .sobre {
+    padding: 28px 20px;
   }
 
-  .intro {
-    font-size: 20px;
-    line-height: 30px;
-  }
-
-  .bio {
-    font-size: 16px;
-    line-height: 26px;
-  }
-
-  /* Download do currículo mais compacto, para caber na largura do celular */
-  .curriculo {
-    padding-left: 16px;
-    font-size: 14px;
-  }
-
-  .curriculo-rotulo {
-    margin-right: 4px;
-  }
-
-  .curriculo-rotulo svg {
-    display: none;
-  }
-
-  .curriculo a {
-    padding: 9px 10px;
-  }
-
-  /* No celular os cards de Back-end, Front-end e Data ficam um embaixo do outro */
   .trilhas {
     grid-template-columns: 1fr;
   }
 
-  .foto {
-    border-radius: 16px;
-  }
-
-  .foto img {
-    border-radius: 10px;
+  .acoes .botao {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 }

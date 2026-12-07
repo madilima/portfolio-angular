@@ -1,365 +1,105 @@
-/* Duas colunas: título à esquerda, linha do tempo à direita */
-.card {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
+/* ---------- Formação: três cards lado a lado ---------- */
+
+.formacoes {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-  align-items: start;
-  gap: 48px 64px;
-  padding: 64px;
-  border: 1px solid var(--cor-borda);
-  border-radius: 24px;
-  background-color: var(--cor-card);
-  color: var(--cor-texto);
-  transition: border-color 0.2s;
-
-  margin: var(--margem-card);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
-/* Luz suave vindo de cima à esquerda (espelhada em relação ao sobre) */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(560px 360px at 18% 12%, rgba(120, 211, 193, 0.08), transparent 70%),
-    radial-gradient(1.5px 1.5px at 72% 18%, rgba(120, 211, 193, 0.45), transparent 60%),
-    radial-gradient(1px 1px at 88% 64%, rgba(120, 211, 193, 0.35), transparent 60%),
-    radial-gradient(1px 1px at 24% 82%, rgba(120, 211, 193, 0.35), transparent 60%);
-}
-
-.card:hover {
-  border-color: var(--cor-borda-forte);
-}
-
-/* Rótulo pequeno em maiúsculas, igual ao do sobre */
-.rotulo {
+.formacao {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--cor-destaque);
-}
-
-.rotulo b {
-  font-family: var(--fonte-mono);
-  font-weight: 500;
-  letter-spacing: 0;
-}
-
-.rotulo::after {
-  content: "";
-  width: 48px;
-  height: 1px;
-  background-color: var(--cor-borda-forte);
-}
-
-.titulo {
-  margin-bottom: 16px;
-  font-size: clamp(30px, 3.6vw, 44px);
-  line-height: 1.1;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-.brilho {
-  color: var(--cor-destaque);
-  text-shadow: 0 0 28px rgba(120, 211, 193, 0.45);
-}
-
-.bio {
-  max-width: 40ch;
-  font-size: 18px;
-  line-height: 30px;
-  color: var(--cor-texto-suave);
-}
-
-.bio strong {
-  font-weight: 500;
-  color: var(--cor-texto);
-}
-
-/* Linha do tempo: um fio vertical com um marcador por etapa */
-.linha-do-tempo {
-  position: relative;
-  display: grid;
-  gap: 24px;
-  padding-left: 40px;
-  /* o reset global só tira os marcadores de <ul> */
-  list-style: none;
-}
-
-.linha-do-tempo::before {
-  content: "";
-  position: absolute;
-  top: 28px;
-  bottom: 28px;
-  left: 11px;
-  width: 1px;
-  background: linear-gradient(var(--cor-borda-forte), var(--cor-borda));
-}
-
-.etapa {
-  position: relative;
-}
-
-.marcador {
-  position: absolute;
-  top: 24px;
-  left: -40px;
-  display: grid;
-  place-items: center;
-  width: 23px;
-  height: 23px;
-  border: 1px solid var(--cor-borda-forte);
-  border-radius: 50%;
-  background-color: var(--cor-fundo);
-}
-
-.marcador::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--cor-destaque);
-  transition: box-shadow 0.25s;
-}
-
-.etapa:hover .marcador::after {
-  box-shadow: 0 0 12px var(--cor-destaque);
-}
-
-.etapa-card {
-  padding: 24px;
+  flex-direction: column;
+  padding: 22px;
   border: 1px solid var(--cor-borda);
-  border-radius: 24px;
+  border-radius: 14px;
   background-color: var(--cor-elevada);
-  transition: border-color 0.25s, transform 0.25s;
 }
 
-.etapa:hover .etapa-card {
-  border-color: var(--cor-borda-forte);
-  transform: translateY(-2px);
-}
-
-.etapa-card header {
+.formacao header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   margin-bottom: 12px;
 }
 
 .tipo {
+  font-family: var(--fonte-mono);
   font-size: 12px;
   line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--cor-texto-suave);
 }
 
-.tipo b {
-  margin-right: 8px;
+.status {
+  padding: 2px 8px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
   font-family: var(--fonte-mono);
-  font-weight: 500;
-  letter-spacing: 0;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--cor-texto-suave);
+}
+
+.status.andamento {
+  border-color: var(--cor-borda-forte);
   color: var(--cor-destaque);
 }
 
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 10px;
-  border: 1px solid var(--cor-borda-forte);
-  border-radius: 999px;
-  font-family: var(--fonte-mono);
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--cor-texto);
-}
-
-/* Ponto aceso = ainda em andamento */
-.status-andamento::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--cor-destaque);
-  box-shadow: 0 0 8px var(--cor-destaque);
-}
-
-.etapa-card h3 {
-  font-size: 20px;
-  line-height: 28px;
+.formacao h3 {
+  font-size: 17px;
+  line-height: 24px;
   font-weight: 600;
 }
 
 .instituicao {
-  margin-top: 2px;
   font-size: 15px;
-  line-height: 24px;
+  line-height: 22px;
   font-weight: 500;
   color: var(--cor-destaque);
 }
 
-.instituicao span {
-  font-family: var(--fonte-mono);
-  font-size: 12px;
-  font-weight: 500;
+.detalhe {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 20px;
   color: var(--cor-texto-suave);
 }
 
-.descricao {
+.formacao .descricao {
   margin-top: 12px;
   font-size: 14px;
   line-height: 22px;
   color: var(--cor-texto-suave);
 }
 
-/* Blocos que ocupam a largura toda do card: cursos e certificados */
-.bloco {
-  grid-column: 1 / -1;
-}
+/* ---------- Cursos técnicos ---------- */
 
-.subtitulo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--cor-texto-suave);
-}
-
-.subtitulo::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background-color: var(--cor-borda);
-}
-
-/* O que estou estudando agora: cards tracejados, como os chips de "estudando" */
-.aprendendo {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-
-.tema {
-  padding: 16px 20px;
-  border: 1px dashed var(--cor-borda-forte);
-  border-radius: 16px;
-  transition: border-color 0.25s;
-}
-
-.tema:hover {
-  border-color: var(--cor-destaque);
-}
-
-.tema-titulo {
-  font-size: 15px;
-  line-height: 22px;
-  font-weight: 500;
-}
-
-.tema-onde {
-  margin-top: 4px;
-  font-family: var(--fonte-mono);
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--cor-destaque);
-}
-
-/* Próximo objetivo: faixa com borda acesa e um alvo à esquerda */
-.meta {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  margin-top: 16px;
-  padding: 20px 24px;
-  border: 1px solid var(--cor-borda-forte);
-  border-radius: 24px;
-  background:
-    radial-gradient(420px 160px at 0% 0%, rgba(120, 211, 193, 0.12), transparent 70%),
-    var(--cor-elevada);
-}
-
-.meta svg {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  margin-top: 2px;
-  color: var(--cor-destaque);
-  filter: drop-shadow(0 0 8px rgba(120, 211, 193, 0.45));
-}
-
-.meta-rotulo {
-  margin-bottom: 4px;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--cor-destaque);
-}
-
-.meta-texto {
-  font-size: 16px;
-  line-height: 26px;
-  color: var(--cor-texto-suave);
-}
-
-.meta-texto strong {
-  font-weight: 500;
-  color: var(--cor-texto);
-}
-
-/* Cursos técnicos em três cards, como as trilhas do sobre */
 .grupos {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  align-items: start;
 }
 
 .grupo {
-  padding: 24px;
+  padding: 22px;
   border: 1px solid var(--cor-borda);
-  border-radius: 24px;
+  border-radius: 14px;
   background-color: var(--cor-elevada);
-  transition: border-color 0.25s;
-}
-
-.grupo:hover {
-  border-color: var(--cor-borda-forte);
 }
 
 .grupo header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .grupo svg {
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   color: var(--cor-destaque);
 }
 
@@ -369,18 +109,30 @@
   font-weight: 600;
 }
 
-/* Uma linha por curso: nome e escola à esquerda, "In progress" à direita */
+.cursos {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Separador entre cursos: uma linha fina que organiza a lista */
 .curso {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 4px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   padding: 12px 0;
   border-top: 1px solid var(--cor-borda);
 }
 
 .curso:first-child {
   border-top: none;
+  padding-top: 0;
+}
+
+.curso-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .curso-titulo {
@@ -390,140 +142,21 @@
 }
 
 .curso-escola {
-  font-family: var(--fonte-mono);
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--cor-destaque);
-}
-
-/* Tracejado = ainda estudando, como os chips do sobre */
-.tag-andamento {
-  padding: 4px 10px;
-  border: 1px dashed var(--cor-borda-forte);
-  border-radius: 8px;
-  font-family: var(--fonte-mono);
-  font-size: 12px;
-  line-height: 16px;
-  white-space: nowrap;
-  color: var(--cor-texto);
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  grid-column: 1 / -1;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.chips li {
-  padding: 5px 10px;
-  border: 1px solid var(--cor-borda);
-  border-radius: 8px;
-  background-color: var(--cor-card);
-  font-family: var(--fonte-mono);
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--cor-destaque);
-}
-
-.certificados {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.certificado {
-  padding: 16px 20px;
-  border: 1px solid var(--cor-borda);
-  border-radius: 16px;
-  transition: border-color 0.25s;
-}
-
-.certificado:hover {
-  border-color: var(--cor-borda-forte);
-}
-
-.certificado-titulo {
-  font-size: 15px;
-  line-height: 22px;
-  font-weight: 500;
-}
-
-.certificado-emissor {
-  margin-top: 4px;
-  font-family: var(--fonte-mono);
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--cor-destaque);
-}
-
-.certificado-emissor span {
+  font-size: 13px;
+  line-height: 20px;
   color: var(--cor-texto-suave);
 }
 
-/* Tablet: título em cima, linha do tempo embaixo */
 @media (max-width: 960px) {
-  .card {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding: 40px;
-  }
-
-  .certificados {
-    grid-template-columns: 1fr;
-  }
-
-  .aprendendo {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  .formacoes,
   .grupos {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 767px) {
-  .card {
-    gap: 32px;
-    padding: 24px 16px;
-  }
-
-  .bio {
-    font-size: 16px;
-    line-height: 26px;
-  }
-
-  .linha-do-tempo {
-    padding-left: 32px;
-  }
-
-  .linha-do-tempo::before {
-    left: 9px;
-  }
-
-  .marcador {
-    left: -32px;
-    width: 19px;
-    height: 19px;
-  }
-
-  .etapa-card {
-    padding: 20px;
-    border-radius: 16px;
-  }
-
-  .aprendendo {
-    grid-template-columns: 1fr;
-  }
-
-  .meta {
-    padding: 20px;
-    border-radius: 16px;
-  }
-
+  .formacao,
   .grupo {
-    padding: 20px;
-    border-radius: 16px;
+    padding: 18px 16px;
   }
 }
