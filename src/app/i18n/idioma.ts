@@ -19,7 +19,7 @@ const DESCRICAO: Texto = {
 
 /**
  * Idioma do site. A escolha fica salva no navegador; na primeira visita,
- * segue o idioma do navegador (português para quem usa pt, inglês para o resto).
+ * o site começa em português.
  */
 @Injectable({ providedIn: 'root' })
 export class IdiomaService {
@@ -55,7 +55,7 @@ function idiomaInicial(): Idioma {
     const salvo = localStorage.getItem(CHAVE);
     if (salvo === 'en' || salvo === 'pt') return salvo;
   } catch {
-    // sem acesso ao localStorage: usa o idioma do navegador
+    // sem acesso ao localStorage: começa em português
   }
-  return navigator.language?.toLowerCase().startsWith('pt') ? 'pt' : 'en';
+  return 'pt';
 }
