@@ -158,20 +158,5 @@ export class Projetos {
       tecnologias: [tecnologias.javascript, tecnologias.react],
       repositorio: 'https://github.com/madilima/favorite-things',
     },
-    {
-      titulo: 'Convert',
-      descricao: {
-        en: 'Converts 14 foreign currencies into Brazilian reais, showing the exchange rate next to the total.',
-        pt: 'Converte 14 moedas estrangeiras para reais, mostrando a cotação ao lado do total.',
-      },
-      imagem: 'assets/imagens/projeto-convert.jpg',
-      imagemAlt: {
-        en: 'Currency converter turning 1000 Kuwaiti dinars into 17,320.00 reais',
-        pt: 'Conversor de moedas transformando 1000 dinares kuwaitianos em 17.320,00 reais',
-      },
-      foco: '50% 61%',
-      tecnologias: [tecnologias.html, tecnologias.css, tecnologias.javascript],
-      repositorio: 'https://github.com/madilima/convert',
-    },
   ];
 }
