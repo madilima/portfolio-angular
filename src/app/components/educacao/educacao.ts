@@ -55,7 +55,7 @@ export class Educacao {
       tipo: { en: 'Undergraduate degree', pt: 'Graduação' },
       titulo: { en: 'Systems Analysis and Development', pt: 'Análise e Desenvolvimento de Sistemas' },
       instituicao: 'Unisinos',
-      detalhe: { en: 'Expected graduation 07/2027', pt: 'Conclusão prevista em 07/2027' },
+      detalhe: { en: 'Expected graduation 12/2027', pt: 'Conclusão prevista em 12/2027' },
       emAndamento: true,
       descricao: {
         en: 'The academic foundation for my work as a full stack developer, with a growing focus on the back end.',
