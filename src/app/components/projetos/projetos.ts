@@ -30,6 +30,7 @@ const tecnologias = {
   java: { nome: 'Java', icone: 'assets/icones/java.svg' },
   spring: { nome: 'Spring Boot', icone: 'assets/icones/spring.svg' },
   postgresql: { nome: 'PostgreSQL', icone: 'assets/icones/sql.svg' },
+  mysql: { nome: 'MySQL', icone: 'assets/icones/sql.svg' },
 } satisfies Record<string, Tecnologia>;
 
 @Component({
@@ -53,6 +54,21 @@ export class Projetos {
   // Os projetos full stack com back-end em Java vêm primeiro; o primeiro da lista aparece em destaque.
   // Para adicionar um projeto, basta incluir mais um item na lista (a foto vai em public/assets/imagens)
   protected readonly projetos: Projeto[] = [
+    {
+      titulo: 'Kardex',
+      descricao: {
+        en: 'An inventory management system: a Spring Boot REST API with batches and expiry dates picked automatically by FEFO/FIFO, an immutable movement history (locked by MySQL triggers), daily alerts with @Scheduled sent by log and e-mail, Admin and Operator roles with Spring Security, and turnover and balance reports in CSV and PDF, plus an Angular dashboard with charts.',
+        pt: 'Sistema de gerenciamento de estoque: API REST em Spring Boot com lotes e validade escolhidos automaticamente por FEFO/FIFO, histórico de movimentações imutável (travado por triggers no MySQL), alertas diários com @Scheduled por log e e-mail, perfis Admin e Operador com Spring Security e relatórios de giro e balanço em CSV e PDF, além de um painel Angular com gráficos.',
+      },
+      imagem: 'assets/imagens/projeto-kardex.jpg',
+      imagemAlt: {
+        en: 'Kardex dashboard, with inventory value, products below minimum stock, a 30-day chart of stock movements, batches close to expiry and low-stock products',
+        pt: 'Painel do Kardex, com valor em estoque, produtos abaixo do mínimo, gráfico de movimentações dos últimos 30 dias, lotes perto de vencer e estoque baixo',
+      },
+      foco: 'left top',
+      tecnologias: [tecnologias.java, tecnologias.spring, tecnologias.mysql, tecnologias.angular, tecnologias.typescript],
+      repositorio: 'https://github.com/madilima/Kardex',
+    },
     {
       titulo: 'Meu Caixa',
       descricao: {
