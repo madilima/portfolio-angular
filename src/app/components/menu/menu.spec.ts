@@ -29,11 +29,25 @@ describe('Menu', () => {
     await fixture.whenStable();
     expect(primeiroLink()).toBe('Sobre');
     expect(document.documentElement.lang).toBe('pt-BR');
-    expect(localStorage.getItem('portfolio-idioma')).toBe('pt');
+    expect(localStorage.getItem('portfolio-idioma-escolhido')).toBe('pt');
 
     (elemento.querySelector('button[lang="en"]') as HTMLButtonElement).click();
     await fixture.whenStable();
     expect(primeiroLink()).toBe('About');
     expect(document.documentElement.lang).toBe('en');
+    expect(localStorage.getItem('portfolio-idioma-escolhido')).toBe('en');
+  });
+
+  it('should start in Portuguese and ignore the language saved by older versions', async () => {
+    localStorage.setItem('portfolio-idioma', 'en');
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({ imports: [Menu] }).compileComponents();
+    const novo = TestBed.createComponent(Menu);
+    await novo.whenStable();
+
+    const elemento = novo.nativeElement as HTMLElement;
+    expect(elemento.querySelector('.navegacao-item')?.textContent?.trim()).toBe('Sobre');
+    expect(localStorage.getItem('portfolio-idioma')).toBeNull();
+    expect(localStorage.getItem('portfolio-idioma-escolhido')).toBeNull();
   });
 });
