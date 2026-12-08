@@ -74,6 +74,36 @@
   color: var(--cor-texto-suave);
 }
 
+/* Níveis de idioma: uma linha por idioma, com separador fino */
+.niveis {
+  display: flex;
+  flex-direction: column;
+  margin-top: 14px;
+}
+
+.nivel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.nivel dt {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.nivel dd {
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: right;
+  color: var(--cor-texto-suave);
+}
+
 /* ---------- Cursos técnicos ---------- */
 
 .grupos {

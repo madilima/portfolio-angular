@@ -8,6 +8,12 @@ interface Formacao {
   detalhe?: Texto;
   emAndamento: boolean;
   descricao?: Texto;
+  niveis?: Nivel[];
+}
+
+interface Nivel {
+  idioma: Texto;
+  nivel: Texto;
 }
 
 interface Curso {
@@ -38,6 +44,7 @@ export class Educacao {
     emAndamento: { en: 'In progress', pt: 'Em andamento' },
     concluido: { en: 'Completed', pt: 'Concluído' },
     topicos: { en: 'Topics: ', pt: 'Tópicos: ' },
+    niveis: { en: 'Proficiency levels', pt: 'Níveis de proficiência' },
   } satisfies Record<string, Texto>;
 
   // Conteúdo tirado do currículo; para adicionar um curso, basta incluir mais um item no grupo certo
@@ -71,6 +78,10 @@ export class Educacao {
       titulo: { en: 'English and Spanish', pt: 'Inglês e Espanhol' },
       instituicao: 'Eagle',
       emAndamento: true,
+      niveis: [
+        { idioma: { en: 'English', pt: 'Inglês' }, nivel: { en: 'Professional (C1)', pt: 'Profissional (C1)' } },
+        { idioma: { en: 'Spanish', pt: 'Espanhol' }, nivel: { en: 'Intermediate', pt: 'Intermediário' } },
+      ],
     },
   ];
 

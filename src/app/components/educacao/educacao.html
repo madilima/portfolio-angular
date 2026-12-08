@@ -34,6 +34,16 @@
         @if (item.descricao) {
           <p class="descricao">{{ idioma.tr(item.descricao) }}</p>
         }
+        @if (item.niveis?.length) {
+          <dl class="niveis" [attr.aria-label]="idioma.tr(textos.niveis)">
+            @for (n of item.niveis; track n.idioma.en) {
+              <div class="nivel">
+                <dt>{{ idioma.tr(n.idioma) }}</dt>
+                <dd>{{ idioma.tr(n.nivel) }}</dd>
+              </div>
+            }
+          </dl>
+        }
       </li>
     }
   </ul>
